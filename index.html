@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashwani Pandey | Motion FX & Video Editor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        body {
+            background-color: #050508;
+            color: #F3F4F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Syne', sans-serif;
+        }
+        /* VFX Canvas Background */
+        #vfx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        /* Grid Overlay Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        /* Interactive Cursor Glow */
+        #cursor-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, rgba(138, 43, 226, 0.08) 50%, transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        /* Glass Cards with Neon Border Effects */
+        .glow-card {
+            background: rgba(13, 13, 18, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glow-card:hover {
+            border-color: #00E5FF;
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.35);
+            transform: translateY(-8px) scale(1.01);
+        }
+        .glow-card-purple:hover {
+            border-color: #8A2BE2;
+            box-shadow: 0 0 35px rgba(138, 43, 226, 0.35);
+            transform: translateY(-8px) scale(1.01);
+        }
+    </style>
+</head>
+<body class="bg-[#050508] text-white bg-grid selection:bg-cyan-500 selection:text-black">
+
+    <!-- Interactive Neon Glow Follower -->
+    <div id="cursor-glow"></div>
+
+    <!-- Motion FX Particles & Lines Canvas -->
+    <canvas id="vfx-canvas"></canvas>
+
+    <!-- Header / Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#050508]/85 backdrop-blur-md border-b border-white/10 px-4 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl sm:text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-purple-400 uppercase drop-shadow-[0_0_15px_rgba(0,229,255,0.4)]">
+                JAI SHREE GANESH 🙏
+            </h1>
+            <a href="https://wa.me/919265511342" target="_blank" class="bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider hover:opacity-90 transition transform hover:scale-105 shadow-lg shadow-cyan-500/30">
+                Hire Me <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="px-4 py-24 text-center max-w-4xl mx-auto relative z-10" data-aos="zoom-in">
+        <span class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs px-4 py-1.5 rounded-full font-semibold uppercase tracking-widest mb-6 animate-pulse shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Video Editor & Motion FX Artist
+        </span>
+        <h2 class="text-4xl sm:text-7xl font-black mb-6 leading-none tracking-tight">
+            Crafting Visuals That <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">Stop The Scroll</span>
+        </h2>
+        <p class="text-gray-400 text-base sm:text-xl mb-10 max-w-2xl mx-auto font-normal">
+            Hi, I'm <span class="text-white font-semibold">Ashwani Pandey</span>. I turn raw footage into viral YouTube Shorts, Motion Graphics, and high-impact Esports Branding.
+        </p>
+        <div class="flex justify-center gap-4 flex-wrap">
+            <a href="#work" class="bg-cyan-400 text-black px-8 py-3.5 rounded-full font-bold hover:bg-cyan-300 transition transform hover:scale-105 shadow-xl shadow-cyan-400/30">
+                <i class="fa-solid fa-play mr-2"></i>Explore Work
+            </a>
+            <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="bg-white/10 border border-white/20 text-white px-8 py-3.5 rounded-full font-bold hover:bg-white/20 transition transform hover:scale-105 backdrop-blur-sm">
+                <i class="fa-brands fa-youtube text-red-500 mr-2"></i>Cool x Ashwani
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="px-4 py-8 max-w-5xl mx-auto relative z-10" data-aos="fade-up">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="glow-card p-6 rounded-2xl">
+                <h4 class="text-3xl sm:text-4xl font-black text-cyan-400">50+</h4>
+                <p class="text-xs text-gray-400 font-medium mt-1 uppercase tracking-wider">Videos Edited</p>
+            </div>
+            <div class="glow-card p-6 rounded-2xl">
+                <h4 class="text-3xl sm:text-4xl font-black text-purple-400">200K+</h4>
+                <p class="text-xs text-gray-400 font-medium mt-1 uppercase tracking-wider">Channel Views</p>
+            </div>
+            <div class="glow-card p-6 rounded-2xl">
+                <h4 class="text-3xl sm:text-4xl font-black text-pink-400">100%</h4>
+                <p class="text-xs text-gray-400 font-medium mt-1 uppercase tracking-wider">Client Support</p>
+            </div>
+            <div class="glow-card p-6 rounded-2xl">
+                <h4 class="text-3xl sm:text-4xl font-black text-green-400">Fast</h4>
+                <p class="text-xs text-gray-400 font-medium mt-1 uppercase tracking-wider">Turnaround Time</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Showcase -->
+    <section id="work" class="px-4 py-16 max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h3 class="text-3xl sm:text-5xl font-black mb-3">
+                Featured <span class="text-cyan-400">Reels & Edits</span>
+            </h3>
+            <p class="text-gray-400 text-sm sm:text-base">Pacing, Sound Design, Motion Graphics & Visual FX</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glow-card p-2 rounded-2xl" data-aos="zoom-in">
+                <iframe class="w-full h-80 rounded-xl" src="https://www.youtube.com/embed/oQNFEbbxZFU" title="Short 1" allowfullscreen></iframe>
+            </div>
+            <div class="glow-card p-2 rounded-2xl" data-aos="zoom-in" data-aos-delay="100">
+                <iframe class="w-full h-80 rounded-xl" src="https://www.youtube.com/embed/DoHAl4IU-nU" title="Short 2" allowfullscreen></iframe>
+            </div>
+            <div class="glow-card p-2 rounded-2xl" data-aos="zoom-in" data-aos-delay="200">
+                <iframe class="w-full h-80 rounded-xl" src="https://www.youtube.com/embed/UTd4loati7Q" title="Short 3" allowfullscreen></iframe>
+            </div>
+            <div class="glow-card p-2 rounded-2xl" data-aos="zoom-in" data-aos-delay="300">
+                <iframe class="w-full h-80 rounded-xl" src="https://www.youtube.com/embed/sWHbu-oTuSg" title="Short 4" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Showcase -->
+    <section class="px-4 py-16 max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h3 class="text-3xl sm:text-5xl font-black mb-3">
+                Branding & <span class="text-purple-500">Logos</span>
+            </h3>
+            <p class="text-gray-400 text-sm sm:text-base">Custom Esports Branding, Mascot Art & Graphic Design</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glow-card-purple p-5 rounded-2xl glow-card" data-aos="fade-right">
+                <img src="logo1.png" alt="Gold Royal Edition Logo" class="w-full h-64 object-cover rounded-xl mb-4 bg-black/50 border border-white/5">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h4 class="text-xl font-bold">Gold Royal Edition</h4>
+                        <p class="text-gray-400 text-xs mt-0.5">Vector & Mascot Logo Editing</p>
+                    </div>
+                    <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs px-3 py-1 rounded-full font-semibold">Logo Design</span>
+                </div>
+            </div>
+
+            <div class="glow-card-purple p-5 rounded-2xl glow-card" data-aos="fade-left">
+                <img src="logo2.png" alt="Neon Cyber Edition Logo" class="w-full h-64 object-cover rounded-xl mb-4 bg-black/50 border border-white/5">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h4 class="text-xl font-bold">Neon Cyber Edition</h4>
+                        <p class="text-gray-400 text-xs mt-0.5">Photo Compositing & Glow FX</p>
+                    </div>
+                    <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs px-3 py-1 rounded-full font-semibold">Logo Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Tools -->
+    <section class="px-4 py-12 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
+        <h3 class="text-2xl font-bold mb-6 text-gray-300">Software Arsenal</h3>
+        <div class="flex justify-center flex-wrap gap-3">
+            <span class="glow-card px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-video text-cyan-400"></i> VN Editor</span>
+            <span class="glow-card px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-scissors text-purple-400"></i> CapCut</span>
+            <span class="glow-card px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-pink-400"></i> Alight Motion</span>
+            <span class="glow-card px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-palette text-blue-400"></i> PicsArt / Photoshop</span>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Quick Button -->
+    <a href="https://wa.me/919265511342" target="_blank" class="fixed bottom-6 right-6 bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl shadow-emerald-500/40 z-50 transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 px-4 text-center mt-20 relative z-10">
+        <p class="text-gray-400 text-sm mb-4">Let's create something extraordinary together</p>
+        <div class="flex justify-center gap-6 text-2xl mb-6">
+            <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="text-gray-400 hover:text-red-500 transition transform hover:scale-125"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/prakash_.72_x?igsh=MTRvMTRqMGE2eDIyZA==" target="_blank" class="text-gray-400 hover:text-pink-500 transition transform hover:scale-125"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/919265511342" target="_blank" class="text-gray-400 hover:text-emerald-500 transition transform hover:scale-125"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p class="text-gray-600 text-xs">© 2026 Ashwani Pandey. Designed for Motion & Impact.</p>
+    </footer>
+
+    <!-- Scripts: AOS + VFX Motion Particles + Cursor Light Tracker -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Cursor / Touch Light Glow Movement
+        const glow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+        window.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) {
+                glow.style.left = e.touches[0].clientX + 'px';
+                glow.style.top = e.touches[0].clientY + 'px';
+            }
+        });
+
+        // Motion Graphics Particle Background Script
+        const canvas = document.getElementById('vfx-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.9;
+                this.speedY = (Math.random() - 0.5) * 0.9;
+                this.color = Math.random() > 0.5 ? 'rgba(0, 229, 255, ' : 'rgba(138, 43, 226, ';
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color + this.alpha + ')';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateVFX() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateVFX);
+        }
+        animateVFX();
+    </script>
+</body>
+</html>
+
