@@ -41,6 +41,41 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        /* ========================================= */
+        /* GOJO CINEMATIC WELCOME SPLASH SCREEN */
+        /* ========================================= */
+        #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EEF2FF 60%, #E0E7FF 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+        }
+        #welcome-overlay.curtain-up {
+            transform: translateY(-105%);
+            pointer-events: none;
+        }
+        @keyframes gojoPopIn {
+            0% { transform: translateY(45px) scale(0.85); opacity: 0; }
+            65% { transform: translateY(-8px) scale(1.03); opacity: 1; }
+            100% { transform: translateY(0px) scale(1); opacity: 1; }
+        }
+        .gojo-entrance {
+            animation: gojoPopIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 16px 32px rgba(67, 56, 202, 0.38)) drop-shadow(0 0 18px rgba(14, 165, 233, 0.4));
+        }
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .welcome-progress-bar {
+            animation: progressFill 2.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
         /* Ambient Glowing Orbs in Background */
         .vfx-orb-1 {
             position: fixed;
@@ -48,11 +83,11 @@
             left: -10%;
             width: 45vw;
             height: 45vw;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(14, 165, 233, 0.08) 45%, transparent 70%);
             filter: blur(50px);
             pointer-events: none;
             z-index: 0;
-            animation: driftOrb 12s ease-in-out infinite alternate;
+            animation: driftOrb 11s ease-in-out infinite alternate;
         }
         .vfx-orb-2 {
             position: fixed;
@@ -60,15 +95,15 @@
             right: -10%;
             width: 50vw;
             height: 50vw;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(139, 92, 246, 0.1) 45%, transparent 70%);
             filter: blur(60px);
             pointer-events: none;
             z-index: 0;
-            animation: driftOrb 15s ease-in-out infinite alternate-reverse;
+            animation: driftOrb 14s ease-in-out infinite alternate-reverse;
         }
         @keyframes driftOrb {
             0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 25px) scale(1.12); }
+            100% { transform: translate(35px, 28px) scale(1.15); }
         }
 
         /* Subtle Halftone Manga Paper Grid */
@@ -77,43 +112,43 @@
             background-image: radial-gradient(rgba(15, 13, 46, 0.09) 1.2px, transparent 1.2px);
         }
 
-        /* Ultra Smooth Manga + Neon VFX Glow Card */
+        /* Top-Notch Spring Physics Manga + Neon VFX Card */
         .manga-card {
             background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
             border: 2.5px solid var(--brand-navy);
-            box-shadow: 5px 5px 0px var(--brand-navy), 0 10px 30px -10px rgba(67, 56, 202, 0.22);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
-                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
-                        border-color 0.35s ease;
+            box-shadow: 5px 5px 0px var(--brand-navy), 0 12px 32px -10px rgba(67, 56, 202, 0.24);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease;
         }
         .manga-card:hover {
-            transform: translate(-3px, -5px);
+            transform: translate(-4px, -7px) scale(1.01);
             border-color: var(--brand-indigo);
-            box-shadow: 7px 7px 0px var(--brand-indigo), 0 18px 40px -8px rgba(14, 165, 233, 0.38);
+            box-shadow: 8px 8px 0px var(--brand-indigo), 0 22px 45px -8px rgba(14, 165, 233, 0.42);
         }
 
         /* Glowing Text Gradient Animation */
         .vfx-gradient-text {
-            background: linear-gradient(90deg, #3B34B5, #0EA5E9, #7C3AED, #3B34B5);
-            background-size: 200% auto;
+            background: linear-gradient(90deg, #3B34B5, #0EA5E9, #7C3AED, #0EA5E9, #3B34B5);
+            background-size: 250% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shineFlow 4s linear infinite;
-            filter: drop-shadow(0 4px 14px rgba(59, 52, 181, 0.25));
+            animation: shineFlow 3.5s linear infinite;
+            filter: drop-shadow(0 4px 16px rgba(59, 52, 181, 0.3));
         }
         @keyframes shineFlow {
-            to { background-position: 200% center; }
+            to { background-position: 250% center; }
         }
 
         /* Transparent Logo Drop-Shadow VFX Glow */
         .logo-vfx-glow {
-            filter: drop-shadow(0 6px 18px rgba(67, 56, 202, 0.35)) drop-shadow(0 0 8px rgba(14, 165, 233, 0.25));
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+            filter: drop-shadow(0 6px 18px rgba(67, 56, 202, 0.38)) drop-shadow(0 0 10px rgba(14, 165, 233, 0.3));
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
         }
         .logo-vfx-glow:hover {
-            transform: scale(1.06) rotate(-1deg);
-            filter: drop-shadow(0 10px 26px rgba(67, 56, 202, 0.55)) drop-shadow(0 0 14px rgba(14, 165, 233, 0.45));
+            transform: scale(1.08) rotate(-2deg);
+            filter: drop-shadow(0 12px 28px rgba(67, 56, 202, 0.6)) drop-shadow(0 0 16px rgba(14, 165, 233, 0.5));
         }
 
         /* Slanted Section Ribbon Banner */
@@ -124,7 +159,7 @@
             display: inline-block;
             padding: 4px 16px;
             border: 2px solid var(--brand-navy);
-            box-shadow: 3px 3px 0px var(--brand-indigo), 0 4px 15px rgba(67, 56, 202, 0.3);
+            box-shadow: 3px 3px 0px var(--brand-indigo), 0 4px 15px rgba(67, 56, 202, 0.35);
         }
         .slanted-ribbon span {
             display: inline-block;
@@ -132,35 +167,68 @@
         }
 
         .tab-btn {
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .tab-btn.active {
             background-color: var(--brand-navy);
             color: #FFFFFF;
-            box-shadow: 2px 2px 0px var(--brand-indigo), 0 4px 12px rgba(67, 56, 202, 0.3);
+            box-shadow: 2px 2px 0px var(--brand-indigo), 0 4px 14px rgba(67, 56, 202, 0.35);
         }
 
-        /* Boxless Border-Sitting & Hanging Characters */
-        .edge-character {
+        /* Real PNG Border Character Styling & Top-Notch Animations */
+        .edge-char-img {
             position: absolute;
             z-index: 25;
             pointer-events: none;
-            filter: drop-shadow(0 8px 14px rgba(15, 13, 46, 0.28));
+            user-select: none;
+            filter: drop-shadow(0 12px 20px rgba(15, 13, 46, 0.36));
         }
-        @keyframes swingHang {
+        @keyframes swingSpidey {
             0%, 100% { transform: rotate(-4deg) translateY(0px); }
-            50% { transform: rotate(4deg) translateY(4px); }
+            50% { transform: rotate(4deg) translateY(6px); }
         }
-        .char-hang {
+        .spidey-hang {
             transform-origin: top center;
-            animation: swingHang 3.6s ease-in-out infinite;
+            animation: swingSpidey 3.6s ease-in-out infinite;
         }
-        @keyframes bobSit {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
+        @keyframes floatChar {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
         }
-        .char-sit {
-            animation: bobSit 3.2s ease-in-out infinite;
+        .char-float {
+            animation: floatChar 3.4s ease-in-out infinite;
+        }
+
+        /* ========================================= */
+        /* NEON GLOW & ANIMATION FOR SOCIAL ICONS    */
+        /* ========================================= */
+        @keyframes pulseGlowYT {
+            0%, 100% { box-shadow: 0 0 10px rgba(220, 38, 38, 0.55), 0 0 20px rgba(220, 38, 38, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 18px rgba(239, 68, 68, 0.9), 0 0 30px rgba(220, 38, 38, 0.5); transform: scale(1.07); }
+        }
+        @keyframes pulseGlowIG {
+            0%, 100% { box-shadow: 0 0 10px rgba(219, 39, 119, 0.55), 0 0 20px rgba(219, 39, 119, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 18px rgba(236, 72, 153, 0.9), 0 0 30px rgba(219, 39, 119, 0.5); transform: scale(1.07); }
+        }
+        @keyframes pulseGlowWA {
+            0%, 100% { box-shadow: 0 0 10px rgba(5, 150, 105, 0.55), 0 0 20px rgba(5, 150, 105, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.9), 0 0 30px rgba(5, 150, 105, 0.5); transform: scale(1.07); }
+        }
+        .social-glow-yt {
+            animation: pulseGlowYT 2.4s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .social-glow-ig {
+            animation: pulseGlowIG 2.4s ease-in-out infinite 0.4s;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .social-glow-wa {
+            animation: pulseGlowWA 2.4s ease-in-out infinite 0.8s;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .social-glow-yt:hover, .social-glow-ig:hover, .social-glow-wa:hover {
+            animation-play-state: paused;
+            transform: scale(1.2) rotate(-6deg);
         }
 
         /* Game-Style Vertical Side Version HUD */
@@ -172,7 +240,7 @@
             writing-mode: vertical-rl;
             text-orientation: mixed;
             z-index: 45;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(8px);
             border: 2px solid var(--brand-navy);
             border-left: none;
@@ -180,17 +248,52 @@
             padding: 10px 4px;
             box-shadow: 3px 3px 0px var(--brand-navy), 0 0 16px rgba(67, 56, 202, 0.25);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .game-version-hud:hover {
-            padding-left: 8px;
+            padding-left: 9px;
             background: var(--brand-navy);
             color: #FFFFFF;
-            box-shadow: 4px 4px 0px var(--brand-indigo), 0 0 22px rgba(14, 165, 233, 0.5);
+            box-shadow: 4px 4px 0px var(--brand-indigo), 0 0 24px rgba(14, 165, 233, 0.55);
         }
     </style>
 </head>
 <body class="bg-[#F8FAFC] text-[#0F0D2E] bg-editorial-grid selection:bg-[#4338CA] selection:text-white relative">
+
+    <!-- ========================================== -->
+    <!-- GOJO WELCOME GREETING OVERLAY (AUTO-REVEAL) -->
+    <!-- ========================================== -->
+    <div id="welcome-overlay">
+        <div class="relative flex flex-col items-center text-center px-6 max-w-md w-full">
+            <!-- Ambient Halo Behind Gojo -->
+            <div class="w-60 h-60 sm:w-72 sm:h-72 bg-gradient-to-tr from-[#4338CA]/30 via-[#0EA5E9]/30 to-purple-400/20 rounded-full blur-2xl absolute top-4 animate-pulse pointer-events-none"></div>
+            
+            <!-- Gojo Sunglasses PNG -->
+            <img src="gojo-welcome.png" alt="Gojo Welcome" class="w-48 sm:w-56 h-auto object-contain relative z-10 gojo-entrance">
+            
+            <!-- Greeting Box -->
+            <div class="manga-card bg-white rounded-2xl px-6 py-4 -mt-4 relative z-20 w-full">
+                <span class="font-mono-tech text-[10px] font-extrabold uppercase tracking-widest text-[#4338CA] block mb-1">
+                    ⚡ Studio System Initialized
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#0F0D2E] tracking-tight">
+                    WELCOME TO <span class="vfx-gradient-text">AEX LABS!</span>
+                </h2>
+                <p class="text-xs text-slate-600 font-semibold mt-1">
+                    Yo! Ready for Next-Gen Edits, VFX & Branding?
+                </p>
+
+                <!-- Sleek Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-[#0F0D2E] mt-3.5">
+                    <div class="h-full bg-gradient-to-r from-[#4338CA] via-[#0EA5E9] to-[#4338CA] welcome-progress-bar"></div>
+                </div>
+            </div>
+
+            <button onclick="dismissWelcome()" class="mt-4 text-[11px] font-extrabold uppercase tracking-widest text-slate-500 hover:text-[#0F0D2E] transition">
+                Enter Studio Now <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </div>
 
     <!-- Ambient VFX Glow Orbs -->
     <div class="vfx-orb-1"></div>
@@ -199,7 +302,7 @@
     <!-- Game-Style Vertical Side Version HUD (Left Edge) -->
     <button onclick="toggleVersionModal()" title="Click for Patch Notes & Build Info" class="game-version-hud flex items-center gap-1.5 font-mono-tech text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping"></span>
-        <span>v2.6 // MANGA-VFX</span>
+        <span>v3.2 // GOJO-VFX</span>
     </button>
 
     <!-- Game Patch Notes Modal -->
@@ -212,13 +315,13 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v2.6.0</h4>
-            <p class="text-xs text-slate-500 font-semibold mb-4">Border-Mascot Character Edition • Server Online</p>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v3.2.0</h4>
+            <p class="text-xs text-slate-500 font-semibold mb-4">Gojo Welcome + Neon Social VFX Edition</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
-                <p><span class="text-[#4338CA] font-black">[+]</span> Spider-Style Upside-Down Hanging Ninja Mascot</p>
-                <p><span class="text-[#4338CA] font-black">[+]</span> Border-Sitting Anime Studio Characters on Every Scroll</p>
-                <p><span class="text-[#4338CA] font-black">[+]</span> Transparent Official Emblem & Neon Glow Physics</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Gojo Satoru Curtain-Reveal Welcome Screen</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Spider-Man, Naruto, Gojo, Itachi & Hanuman Ji Cutouts</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Pulsing Neon Glow YouTube, IG & WhatsApp Icons</p>
                 <p><span class="text-emerald-600 font-black">[●]</span> Status: Accepting Orders (24-48h Delivery)</p>
             </div>
             <button onclick="toggleVersionModal()" class="w-full bg-[#0F0D2E] text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-[#4338CA] transition">
@@ -240,7 +343,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v2.6</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v3.2</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -263,45 +366,19 @@
     <!-- ========================================== -->
     <main id="portfolio-view" class="relative z-10 block">
         
-        <!-- Hero Section with Upside-Down Hanging Cyber-Ninja Character -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-10 pb-12" data-aos="fade-up" data-aos-duration="700">
+        <!-- Hero Section with Upside-Down Hanging SPIDER-MAN -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-10 pb-12" data-aos="zoom-in-up" data-aos-duration="750">
             <div class="manga-card rounded-3xl p-6 sm:p-12 relative">
                 
-                <!-- CHARACTER 1: SPIDER-MAN STYLE UPSIDE-DOWN HANGING CYBER NINJA ON TOP EDGE -->
-                <div class="edge-character right-4 sm:right-10 -top-2 char-hang">
-                    <svg class="w-20 h-28 sm:w-24 sm:h-32" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Web / Cable Line from Border -->
-                        <line x1="60" y1="0" x2="60" y2="38" stroke="#0F0D2E" stroke-width="3.5" stroke-dasharray="4 2"/>
-                        <!-- Hanging Legs & Boots (Top) -->
-                        <path d="M44 34L54 14L60 36L66 14L76 34" stroke="#0F0D2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Ninja Hoodie Torso (Inverted) -->
-                        <path d="M40 35H80L74 75H46L40 35Z" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5" stroke-linejoin="round"/>
-                        <!-- Scarf Flowing Upwards -->
-                        <path d="M74 68C88 64 96 52 104 42C94 46 84 52 74 58" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
-                        <!-- Inverted Head with Ninja Headband -->
-                        <circle cx="60" cy="92" r="19" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
-                        <!-- Spiky Anime Hair (Hanging Down) -->
-                        <path d="M41 96L35 112L47 107L53 120L60 110L67 120L73 107L85 112L79 96" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- Ninja Forehead Band -->
-                        <rect x="41" y="92" width="38" height="8" rx="2" fill="#0F0D2E"/>
-                        <rect x="52" y="93.5" width="16" height="5" rx="1" fill="#38BDF8"/>
-                        <!-- Glowing Anime Eyes (Inverted Looking at User) -->
-                        <path d="M48 85L55 87L48 89Z" fill="#0F0D2E"/>
-                        <path d="M72 85L65 87L72 89Z" fill="#0F0D2E"/>
-                        <circle cx="51" cy="87" r="1.5" fill="#0EA5E9"/>
-                        <circle cx="69" cy="87" r="1.5" fill="#0EA5E9"/>
-                        <!-- Left Hand Peace Sign / Holding Mini Camera -->
-                        <circle cx="34" cy="66" r="6" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
-                        <circle cx="86" cy="66" r="6" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
-                    </svg>
-                </div>
+                <!-- SPIDER-MAN HANGING UPSIDE DOWN FROM TOP BORDER -->
+                <img src="spiderman.png" alt="Spider-Man Hanging" class="edge-char-img right-3 sm:right-10 -top-1 w-24 sm:w-32 md:w-36 h-auto spidey-hang">
 
                 <!-- Glowing Radial Spotlight Behind Logo -->
                 <div class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-[#4338CA]/20 via-[#0EA5E9]/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <!-- Left Content -->
-                    <div class="md:col-span-7 text-center md:text-left pt-4 sm:pt-0">
+                    <div class="md:col-span-7 text-center md:text-left pt-6 sm:pt-0">
                         <div class="slanted-ribbon mb-5">
                             <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest">Official Creative Studio</span>
                         </div>
@@ -334,56 +411,32 @@
         </section>
 
         <!-- Stats Strip -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-24" data-aos="fade-up" data-aos-delay="100">
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-28">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="50">
                     <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">200+</h3>
                     <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Projects Delivered</p>
                 </div>
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="120">
                     <h3 class="text-2xl sm:text-3xl font-black vfx-gradient-text">250K+</h3>
                     <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Organic Views</p>
                 </div>
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="190">
                     <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">4K 60FPS</h3>
                     <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Master Quality</p>
                 </div>
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="260">
                     <h3 class="text-2xl sm:text-3xl font-black text-emerald-600">24-48h</h3>
                     <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Fast Turnaround</p>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 1: VIDEO EDITS (CHARACTER 2: ANIME DIRECTOR SITTING ON BORDER WITH CAMERA) -->
-        <section id="video-works" class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+        <!-- SECTION 1: VIDEO EDITS (NARUTO PEEKING ON TOP BORDER) -->
+        <section id="video-works" class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-28 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
             
-            <!-- Border-Sitting Anime Director Character -->
-            <div class="edge-character right-4 sm:right-12 -top-[74px] char-sit">
-                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Character Sitting Torso -->
-                    <rect x="42" y="48" width="38" height="36" rx="10" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="3"/>
-                    <!-- Cyan Hoodie Stripe -->
-                    <path d="M55 48V84M67 48V84" stroke="#0EA5E9" stroke-width="3"/>
-                    <!-- Head -->
-                    <circle cx="61" cy="30" r="17" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <!-- Anime Spiky Hair -->
-                    <path d="M42 28L38 14L50 18L58 8L66 17L77 11L79 26" fill="#4338CA" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
-                    <!-- Visor Sunglasses -->
-                    <rect x="46" y="25" width="28" height="7" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <!-- Dangling Legs Over the Border Line -->
-                    <path d="M48 82L42 106H52" stroke="#0F0D2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M72 82L78 106H88" stroke="#0F0D2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Sneakers -->
-                    <rect x="38" y="102" width="16" height="8" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <rect x="74" y="102" width="16" height="8" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <!-- Holding Cinema Camera on Side -->
-                    <rect x="82" y="54" width="28" height="18" rx="4" fill="#38BDF8" stroke="#0F0D2E" stroke-width="3"/>
-                    <circle cx="90" cy="48" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <circle cx="101" cy="48" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <path d="M110 58L120 53V73L110 68V58Z" fill="#0F0D2E"/>
-                </svg>
-            </div>
+            <!-- NARUTO PEEKING ON BORDER -->
+            <img src="naruto.png" alt="Naruto Uzumaki" class="edge-char-img right-3 sm:right-12 -top-[88px] sm:-top-[108px] w-24 sm:w-32 h-auto char-float">
 
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                 <div>
@@ -397,46 +450,26 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="manga-card p-2 rounded-2xl">
+                <div class="manga-card p-2 rounded-2xl" data-aos="fade-up" data-aos-delay="50">
                     <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/oQNFEbbxZFU" title="Short 1" allowfullscreen></iframe>
                 </div>
-                <div class="manga-card p-2 rounded-2xl">
+                <div class="manga-card p-2 rounded-2xl" data-aos="fade-up" data-aos-delay="120">
                     <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/DoHAl4IU-nU" title="Short 2" allowfullscreen></iframe>
                 </div>
-                <div class="manga-card p-2 rounded-2xl">
+                <div class="manga-card p-2 rounded-2xl" data-aos="fade-up" data-aos-delay="190">
                     <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/UTd4loati7Q" title="Short 3" allowfullscreen></iframe>
                 </div>
-                <div class="manga-card p-2 rounded-2xl">
+                <div class="manga-card p-2 rounded-2xl" data-aos="fade-up" data-aos-delay="260">
                     <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/sWHbu-oTuSg" title="Short 4" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 2: PHOTO EDITING (CHARACTER 3: PEEKING ANIME ARTIST WITH STYLUS & LENS) -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+        <!-- SECTION 2: PHOTO EDITING (GOJO SATORU ON TOP-LEFT BORDER) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-28 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
             
-            <!-- Peeking Anime Artist Over Border -->
-            <div class="edge-character left-4 sm:left-12 -top-[58px] char-sit" style="animation-delay: 0.7s;">
-                <svg class="w-24 h-20 sm:w-28 sm:h-24" viewBox="0 0 130 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Peeking Head & Shoulders -->
-                    <path d="M35 85C35 66 47 58 65 58C83 58 95 66 95 85" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <circle cx="65" cy="40" r="18" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <!-- Stylish Hair + Beret Cap -->
-                    <path d="M44 30C46 14 84 14 86 30" fill="#0F0D2E"/>
-                    <ellipse cx="68" cy="20" rx="22" ry="7" transform="rotate(-8 68 20)" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3"/>
-                    <!-- Expressive Anime Eyes -->
-                    <circle cx="58" cy="40" r="2.8" fill="#0F0D2E"/>
-                    <circle cx="72" cy="40" r="2.8" fill="#0F0D2E"/>
-                    <circle cx="59" cy="39" r="1" fill="#FFFFFF"/>
-                    <circle cx="73" cy="39" r="1" fill="#FFFFFF"/>
-                    <!-- Paws Gripping the Border Line -->
-                    <rect x="38" y="75" width="14" height="10" rx="5" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
-                    <rect x="78" y="75" width="14" height="10" rx="5" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
-                    <!-- Giant Glowing Stylus Pen Held Up -->
-                    <path d="M96 78L116 26L122 29L102 81L96 78Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="3"/>
-                    <path d="M116 26L121 18L122 29" fill="#0F0D2E"/>
-                </svg>
-            </div>
+            <!-- GOJO SATORU ON BORDER -->
+            <img src="gojo.png" alt="Gojo Satoru" class="edge-char-img left-3 sm:left-12 -top-[95px] sm:-top-[118px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 0.7s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 02</span></div>
@@ -445,7 +478,7 @@
             </div>
             
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="manga-card p-4 rounded-2xl">
+                <div class="manga-card p-4 rounded-2xl" data-aos="fade-up" data-aos-delay="50">
                     <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
                         <i class="fa-solid fa-wand-magic-sparkles text-3xl text-[#4338CA] mb-2 drop-shadow"></i>
                         <span class="text-xs font-black text-[#0F0D2E] uppercase">Cinematic Color Grade</span>
@@ -457,7 +490,7 @@
                     </div>
                 </div>
 
-                <div class="manga-card p-4 rounded-2xl">
+                <div class="manga-card p-4 rounded-2xl" data-aos="fade-up" data-aos-delay="140">
                     <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
                         <i class="fa-solid fa-camera-retro text-3xl text-[#0EA5E9] mb-2 drop-shadow"></i>
                         <span class="text-xs font-black text-[#0F0D2E] uppercase">Creative Manipulation</span>
@@ -469,7 +502,7 @@
                     </div>
                 </div>
 
-                <div class="manga-card p-4 rounded-2xl">
+                <div class="manga-card p-4 rounded-2xl" data-aos="fade-up" data-aos-delay="230">
                     <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
                         <i class="fa-solid fa-person-rays text-3xl text-[#4338CA] mb-2 drop-shadow"></i>
                         <span class="text-xs font-black text-[#0F0D2E] uppercase">Esports Avatar Profile</span>
@@ -483,31 +516,11 @@
             </div>
         </section>
 
-        <!-- SECTION 3: THUMBNAILS & POSTERS (CHARACTER 4: ESPORTS GAMER WITH HEADPHONES & CLAPPERBOARD) -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+        <!-- SECTION 3: THUMBNAILS & POSTERS (ITACHI UCHIHA ON TOP-RIGHT BORDER) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-28 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
             
-            <!-- Esports Gamer Mascot Sitting on Border -->
-            <div class="edge-character right-4 sm:right-12 -top-[68px] char-sit" style="animation-delay: 1.2s;">
-                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Gamer Body -->
-                    <rect x="44" y="48" width="40" height="34" rx="10" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <!-- Head -->
-                    <circle cx="64" cy="30" r="17" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <!-- Gaming Headphones -->
-                    <path d="M45 30C45 16 83 16 83 30" stroke="#0F0D2E" stroke-width="4.5" stroke-linecap="round"/>
-                    <rect x="41" y="24" width="7" height="14" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <rect x="80" y="24" width="7" height="14" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <!-- Excited Eyes -->
-                    <path d="M55 29L59 32L55 35" stroke="#0F0D2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M73 29L69 32L73 35" stroke="#0F0D2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Sitting Feet on Border -->
-                    <rect x="46" y="78" width="14" height="12" rx="5" fill="#0F0D2E"/>
-                    <rect x="68" y="78" width="14" height="12" rx="5" fill="#0F0D2E"/>
-                    <!-- Clapperboard on Left -->
-                    <rect x="10" y="52" width="32" height="24" rx="3" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5"/>
-                    <path d="M10 52L40 42L43 49L13 59L10 52Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="2.5"/>
-                </svg>
-            </div>
+            <!-- ITACHI UCHIHA ON BORDER -->
+            <img src="itachi.png" alt="Itachi Uchiha" class="edge-char-img right-3 sm:right-12 -top-[95px] sm:-top-[118px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.2s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 03</span></div>
@@ -516,7 +529,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="80">
                     <div class="w-full h-52 bg-[#0F0D2E] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#0F0D2E]">
                         <div class="absolute inset-0 bg-gradient-to-tr from-[#4338CA]/40 to-transparent"></div>
                         <div class="text-center p-4 relative z-10">
@@ -534,7 +547,7 @@
                     </div>
                 </div>
 
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="180">
                     <div class="w-full h-52 bg-gradient-to-br from-[#4338CA] to-[#0F0D2E] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#0F0D2E]">
                         <div class="text-center p-4 relative z-10">
                             <span class="bg-[#0F0D2E] text-sky-300 font-black text-[10px] px-2.5 py-1 rounded tracking-wider uppercase mb-2 inline-block border border-sky-400/30">Tournament Ready</span>
@@ -553,32 +566,11 @@
             </div>
         </section>
 
-        <!-- SECTION 4: LOGO & MASCOT BRANDING (CHARACTER 5: ROYAL CROWNED KITSUNE SPIRIT ON BORDER) -->
+        <!-- SECTION 4: LOGO & MASCOT BRANDING (SHREE HANUMAN JI ON TOP-LEFT BORDER) -->
         <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
             
-            <!-- Royal Kitsune Mascot Sitting on Border -->
-            <div class="edge-character left-4 sm:left-12 -top-[68px] char-sit" style="animation-delay: 1.8s;">
-                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Fox Ears -->
-                    <path d="M44 32L38 10L56 22Z" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
-                    <path d="M84 32L90 10L72 22Z" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Mini Gold Crown Between Ears -->
-                    <path d="M56 20L59 11L64 16L69 11L72 20H56Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- Kitsune Head -->
-                    <circle cx="64" cy="36" r="18" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3.5"/>
-                    <!-- Indigo Cheek Markings -->
-                    <path d="M48 38L54 40M80 38L74 40" stroke="#4338CA" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Eyes -->
-                    <circle cx="57" cy="35" r="2.5" fill="#0F0D2E"/>
-                    <circle cx="71" cy="35" r="2.5" fill="#0F0D2E"/>
-                    <!-- Body + Fluffy Tail -->
-                    <path d="M82 78C98 78 110 64 104 48C96 52 88 62 82 70" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
-                    <rect x="48" y="52" width="32" height="32" rx="12" fill="#0F0D2E"/>
-                    <!-- Paws Resting on Border -->
-                    <ellipse cx="55" cy="84" rx="7" ry="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
-                    <ellipse cx="73" cy="84" rx="7" ry="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
-                </svg>
-            </div>
+            <!-- SHREE HANUMAN JI ON BORDER -->
+            <img src="hanuman.png" alt="Shree Hanuman Ji" class="edge-char-img left-3 sm:left-12 -top-[95px] sm:-top-[118px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.8s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 04</span></div>
@@ -587,7 +579,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="80">
                     <img src="logo1.png" alt="Gold Mascot Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
@@ -598,7 +590,7 @@
                     </div>
                 </div>
 
-                <div class="manga-card p-5 rounded-2xl">
+                <div class="manga-card p-5 rounded-2xl" data-aos="fade-up" data-aos-delay="180">
                     <img src="logo2.png" alt="Cyber Neon Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
@@ -825,7 +817,7 @@
                 
                 <!-- Instagram Column -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
-                    <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
+                    <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] social-glow-ig">
                         <i class="fa-brands fa-instagram"></i>
                     </div>
                     <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">Instagram Handles</h4>
@@ -843,7 +835,7 @@
 
                 <!-- YouTube Column -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
-                    <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
+                    <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] social-glow-yt">
                         <i class="fa-brands fa-youtube"></i>
                     </div>
                     <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">YouTube Channels</h4>
@@ -861,7 +853,7 @@
 
                 <!-- Email Column -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
-                    <div class="w-10 h-10 rounded-xl bg-[#4338CA] text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
+                    <div class="w-10 h-10 rounded-xl bg-[#4338CA] text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] shadow-[0_0_15px_rgba(67,56,202,0.5)]">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
                     <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">Direct Inquiries</h4>
@@ -886,28 +878,40 @@
         </div>
     </footer>
 
-    <!-- Floating Official Social Media Dock -->
-    <div class="fixed bottom-3 right-3 z-40 bg-white/95 backdrop-blur-md border-2 border-[#0F0D2E] rounded-2xl px-2.5 py-1.5 shadow-[3px_3px_0px_#0F0D2E,0_6px_18px_rgba(67,56,202,0.25)] flex items-center gap-2">
-        <span class="text-[9px] font-black uppercase tracking-wider text-[#0F0D2E] hidden sm:inline border-r-2 border-slate-200 pr-2">Socials</span>
-        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" title="YouTube Studio" class="w-7 h-7 rounded-lg bg-red-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-youtube text-xs"></i>
+    <!-- Floating Official Social Media Dock (With Neon Pulse Glow & Hover Animation) -->
+    <div class="fixed bottom-3.5 right-3.5 z-40 bg-white/95 backdrop-blur-md border-2 border-[#0F0D2E] rounded-2xl px-3 py-2 shadow-[3px_3px_0px_#0F0D2E,0_8px_22px_rgba(67,56,202,0.3)] flex items-center gap-2.5">
+        <span class="text-[9px] font-black uppercase tracking-wider text-[#0F0D2E] hidden sm:inline border-r-2 border-slate-200 pr-2.5">Socials</span>
+        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" title="YouTube Studio" class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center social-glow-yt">
+            <i class="fa-brands fa-youtube text-sm"></i>
         </a>
-        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" title="Instagram Business" class="w-7 h-7 rounded-lg bg-pink-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-instagram text-xs"></i>
+        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" title="Instagram Business" class="w-8 h-8 rounded-xl bg-pink-600 text-white flex items-center justify-center social-glow-ig">
+            <i class="fa-brands fa-instagram text-sm"></i>
         </a>
-        <a href="https://wa.me/919265511342" target="_blank" title="Direct WhatsApp" class="w-7 h-7 rounded-lg bg-emerald-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
+        <a href="https://wa.me/919265511342" target="_blank" title="Direct WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center social-glow-wa">
+            <i class="fa-brands fa-whatsapp text-base"></i>
         </a>
     </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-        AOS.init({ 
-            duration: 650, 
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 40
+        // Auto Dismiss Gojo Welcome Screen After 2.5 Seconds
+        function dismissWelcome() {
+            const overlay = document.getElementById('welcome-overlay');
+            if (overlay && !overlay.classList.contains('curtain-up')) {
+                overlay.classList.add('curtain-up');
+                setTimeout(() => {
+                    AOS.init({ 
+                        duration: 700, 
+                        easing: 'ease-out-back',
+                        once: true,
+                        offset: 35
+                    });
+                }, 250);
+            }
+        }
+        window.addEventListener('load', () => {
+            setTimeout(dismissWelcome, 2500);
         });
 
         function toggleVersionModal() {
@@ -1108,3 +1112,4 @@
     </script>
 </body>
 </html>
+
