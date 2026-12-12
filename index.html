@@ -20,7 +20,6 @@
             --brand-navy: #0F0D2E;
             --brand-indigo: #4338CA;
             --glow-cyan: #0EA5E9;
-            --glow-purple: #6366F1;
             --bg-paper: #F8FAFC;
         }
         * {
@@ -42,7 +41,7 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Ambient Glowing Orbs in Background (VFX Atmosphere on White) */
+        /* Ambient Glowing Orbs in Background */
         .vfx-orb-1 {
             position: fixed;
             top: -10%;
@@ -80,9 +79,9 @@
 
         /* Ultra Smooth Manga + Neon VFX Glow Card */
         .manga-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
-            border: 2px solid var(--brand-navy);
+            border: 2.5px solid var(--brand-navy);
             box-shadow: 5px 5px 0px var(--brand-navy), 0 10px 30px -10px rgba(67, 56, 202, 0.22);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
                         box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
@@ -141,33 +140,30 @@
             box-shadow: 2px 2px 0px var(--brand-indigo), 0 4px 12px rgba(67, 56, 202, 0.3);
         }
 
-        /* Edge Peeking Badge Styling */
-        .edge-peek-badge {
+        /* Boxless Border-Sitting & Hanging Characters */
+        .edge-character {
             position: absolute;
-            top: -28px;
-            background: #FFFFFF;
-            border: 2px solid var(--brand-navy);
-            border-radius: 14px;
-            padding: 6px 13px;
-            box-shadow: 4px 4px 0px var(--brand-navy), 0 8px 20px rgba(67, 56, 202, 0.25);
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            z-index: 20;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 25;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 14px rgba(15, 13, 46, 0.28));
         }
-        .edge-peek-badge:hover {
-            transform: translateY(-5px) rotate(-2deg);
+        @keyframes swingHang {
+            0%, 100% { transform: rotate(-4deg) translateY(0px); }
+            50% { transform: rotate(4deg) translateY(4px); }
         }
-        @keyframes floatGear {
+        .char-hang {
+            transform-origin: top center;
+            animation: swingHang 3.6s ease-in-out infinite;
+        }
+        @keyframes bobSit {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-5px); }
         }
-        .float-gear {
-            animation: floatGear 3.5s ease-in-out infinite;
+        .char-sit {
+            animation: bobSit 3.2s ease-in-out infinite;
         }
 
-        /* Game-Style Vertical Side Version HUD (Compact & Clean on Mobile) */
+        /* Game-Style Vertical Side Version HUD */
         .game-version-hud {
             position: fixed;
             left: 0;
@@ -203,7 +199,7 @@
     <!-- Game-Style Vertical Side Version HUD (Left Edge) -->
     <button onclick="toggleVersionModal()" title="Click for Patch Notes & Build Info" class="game-version-hud flex items-center gap-1.5 font-mono-tech text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping"></span>
-        <span>v2.5 // VFX-PRO</span>
+        <span>v2.6 // MANGA-VFX</span>
     </button>
 
     <!-- Game Patch Notes Modal -->
@@ -216,13 +212,13 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v2.5.0</h4>
-            <p class="text-xs text-slate-500 font-semibold mb-4">VFX Glow Edition • Ultra-Smooth Engine</p>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v2.6.0</h4>
+            <p class="text-xs text-slate-500 font-semibold mb-4">Border-Mascot Character Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
-                <p><span class="text-[#4338CA] font-black">[+]</span> Transparent Official Emblem with Neon Glow</p>
-                <p><span class="text-[#4338CA] font-black">[+]</span> Ambient Indigo/Cyan VFX Orbs & Smooth Physics</p>
-                <p><span class="text-[#4338CA] font-black">[+]</span> Edge-Peeking Studio Gear Badges</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Spider-Style Upside-Down Hanging Ninja Mascot</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Border-Sitting Anime Studio Characters on Every Scroll</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Transparent Official Emblem & Neon Glow Physics</p>
                 <p><span class="text-emerald-600 font-black">[●]</span> Status: Accepting Orders (24-48h Delivery)</p>
             </div>
             <button onclick="toggleVersionModal()" class="w-full bg-[#0F0D2E] text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-[#4338CA] transition">
@@ -244,7 +240,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v2.5</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v2.6</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -267,15 +263,45 @@
     <!-- ========================================== -->
     <main id="portfolio-view" class="relative z-10 block">
         
-        <!-- Hero Section with Transparent Glowing Emblem -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-8 pb-12" data-aos="fade-up" data-aos-duration="700">
-            <div class="manga-card rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+        <!-- Hero Section with Upside-Down Hanging Cyber-Ninja Character -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-10 pb-12" data-aos="fade-up" data-aos-duration="700">
+            <div class="manga-card rounded-3xl p-6 sm:p-12 relative">
+                
+                <!-- CHARACTER 1: SPIDER-MAN STYLE UPSIDE-DOWN HANGING CYBER NINJA ON TOP EDGE -->
+                <div class="edge-character right-4 sm:right-10 -top-2 char-hang">
+                    <svg class="w-20 h-28 sm:w-24 sm:h-32" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Web / Cable Line from Border -->
+                        <line x1="60" y1="0" x2="60" y2="38" stroke="#0F0D2E" stroke-width="3.5" stroke-dasharray="4 2"/>
+                        <!-- Hanging Legs & Boots (Top) -->
+                        <path d="M44 34L54 14L60 36L66 14L76 34" stroke="#0F0D2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Ninja Hoodie Torso (Inverted) -->
+                        <path d="M40 35H80L74 75H46L40 35Z" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Scarf Flowing Upwards -->
+                        <path d="M74 68C88 64 96 52 104 42C94 46 84 52 74 58" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Inverted Head with Ninja Headband -->
+                        <circle cx="60" cy="92" r="19" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
+                        <!-- Spiky Anime Hair (Hanging Down) -->
+                        <path d="M41 96L35 112L47 107L53 120L60 110L67 120L73 107L85 112L79 96" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Ninja Forehead Band -->
+                        <rect x="41" y="92" width="38" height="8" rx="2" fill="#0F0D2E"/>
+                        <rect x="52" y="93.5" width="16" height="5" rx="1" fill="#38BDF8"/>
+                        <!-- Glowing Anime Eyes (Inverted Looking at User) -->
+                        <path d="M48 85L55 87L48 89Z" fill="#0F0D2E"/>
+                        <path d="M72 85L65 87L72 89Z" fill="#0F0D2E"/>
+                        <circle cx="51" cy="87" r="1.5" fill="#0EA5E9"/>
+                        <circle cx="69" cy="87" r="1.5" fill="#0EA5E9"/>
+                        <!-- Left Hand Peace Sign / Holding Mini Camera -->
+                        <circle cx="34" cy="66" r="6" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
+                        <circle cx="86" cy="66" r="6" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
+                    </svg>
+                </div>
+
                 <!-- Glowing Radial Spotlight Behind Logo -->
                 <div class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-[#4338CA]/20 via-[#0EA5E9]/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <!-- Left Content -->
-                    <div class="md:col-span-7 text-center md:text-left">
+                    <div class="md:col-span-7 text-center md:text-left pt-4 sm:pt-0">
                         <div class="slanted-ribbon mb-5">
                             <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest">Official Creative Studio</span>
                         </div>
@@ -296,11 +322,11 @@
                         </div>
                     </div>
 
-                    <!-- Right Transparent Logo Frame (No Box Background, Pure Floating Glow!) -->
+                    <!-- Right Transparent Logo Frame -->
                     <div class="md:col-span-5 flex justify-center items-center py-2">
                         <div class="relative flex items-center justify-center max-w-[260px] sm:max-w-[300px] w-full">
                             <div class="absolute inset-0 bg-gradient-to-tr from-[#4338CA]/25 to-[#0EA5E9]/25 rounded-full blur-2xl scale-90 animate-pulse"></div>
-                            <img src="aex-logo.png" alt="AEX Labs Official Emblem" class="relative z-10 w-full h-auto object-contain logo-vfx-glow float-gear">
+                            <img src="aex-logo.png" alt="AEX Labs Official Emblem" class="relative z-10 w-full h-auto object-contain logo-vfx-glow">
                         </div>
                     </div>
                 </div>
@@ -308,7 +334,7 @@
         </section>
 
         <!-- Stats Strip -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-20" data-aos="fade-up" data-aos-delay="100">
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-24" data-aos="fade-up" data-aos-delay="100">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div class="manga-card p-5 rounded-2xl">
                     <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">200+</h3>
@@ -329,20 +355,34 @@
             </div>
         </section>
 
-        <!-- SECTION 1: VIDEO EDITS (Edge-Peeking Cinema Camera) -->
-        <section id="video-works" class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
-            <div class="edge-peek-badge right-5 sm:right-12 float-gear">
-                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="24" width="36" height="24" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
-                    <circle cx="18" cy="15" r="7" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
-                    <circle cx="33" cy="15" r="7" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
-                    <path d="M44 30L56 23V49L44 42V30Z" fill="#0F0D2E"/>
-                    <circle cx="26" cy="36" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
+        <!-- SECTION 1: VIDEO EDITS (CHARACTER 2: ANIME DIRECTOR SITTING ON BORDER WITH CAMERA) -->
+        <section id="video-works" class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            
+            <!-- Border-Sitting Anime Director Character -->
+            <div class="edge-character right-4 sm:right-12 -top-[74px] char-sit">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Character Sitting Torso -->
+                    <rect x="42" y="48" width="38" height="36" rx="10" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="3"/>
+                    <!-- Cyan Hoodie Stripe -->
+                    <path d="M55 48V84M67 48V84" stroke="#0EA5E9" stroke-width="3"/>
+                    <!-- Head -->
+                    <circle cx="61" cy="30" r="17" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <!-- Anime Spiky Hair -->
+                    <path d="M42 28L38 14L50 18L58 8L66 17L77 11L79 26" fill="#4338CA" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Visor Sunglasses -->
+                    <rect x="46" y="25" width="28" height="7" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <!-- Dangling Legs Over the Border Line -->
+                    <path d="M48 82L42 106H52" stroke="#0F0D2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M72 82L78 106H88" stroke="#0F0D2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Sneakers -->
+                    <rect x="38" y="102" width="16" height="8" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <rect x="74" y="102" width="16" height="8" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <!-- Holding Cinema Camera on Side -->
+                    <rect x="82" y="54" width="28" height="18" rx="4" fill="#38BDF8" stroke="#0F0D2E" stroke-width="3"/>
+                    <circle cx="90" cy="48" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <circle cx="101" cy="48" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <path d="M110 58L120 53V73L110 68V58Z" fill="#0F0D2E"/>
                 </svg>
-                <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">60FPS Render</span>
-                    <span class="block text-xs font-black text-[#0F0D2E]">VFX & Montages</span>
-                </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
@@ -372,20 +412,30 @@
             </div>
         </section>
 
-        <!-- SECTION 2: PHOTO EDITING (Edge-Peeking DSLR Camera) -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
-            <div class="edge-peek-badge left-5 sm:left-12 float-gear" style="animation-delay: 0.7s;">
-                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="20" width="48" height="32" rx="6" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
-                    <path d="M22 20L26 12H38L42 20H22Z" fill="#0F0D2E"/>
-                    <circle cx="32" cy="36" r="10" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
-                    <circle cx="32" cy="36" r="4" fill="#0EA5E9"/>
-                    <circle cx="48" cy="27" r="2.5" fill="#FACC15"/>
+        <!-- SECTION 2: PHOTO EDITING (CHARACTER 3: PEEKING ANIME ARTIST WITH STYLUS & LENS) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            
+            <!-- Peeking Anime Artist Over Border -->
+            <div class="edge-character left-4 sm:left-12 -top-[58px] char-sit" style="animation-delay: 0.7s;">
+                <svg class="w-24 h-20 sm:w-28 sm:h-24" viewBox="0 0 130 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Peeking Head & Shoulders -->
+                    <path d="M35 85C35 66 47 58 65 58C83 58 95 66 95 85" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <circle cx="65" cy="40" r="18" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <!-- Stylish Hair + Beret Cap -->
+                    <path d="M44 30C46 14 84 14 86 30" fill="#0F0D2E"/>
+                    <ellipse cx="68" cy="20" rx="22" ry="7" transform="rotate(-8 68 20)" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3"/>
+                    <!-- Expressive Anime Eyes -->
+                    <circle cx="58" cy="40" r="2.8" fill="#0F0D2E"/>
+                    <circle cx="72" cy="40" r="2.8" fill="#0F0D2E"/>
+                    <circle cx="59" cy="39" r="1" fill="#FFFFFF"/>
+                    <circle cx="73" cy="39" r="1" fill="#FFFFFF"/>
+                    <!-- Paws Gripping the Border Line -->
+                    <rect x="38" y="75" width="14" height="10" rx="5" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
+                    <rect x="78" y="75" width="14" height="10" rx="5" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3"/>
+                    <!-- Giant Glowing Stylus Pen Held Up -->
+                    <path d="M96 78L116 26L122 29L102 81L96 78Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="3"/>
+                    <path d="M116 26L121 18L122 29" fill="#0F0D2E"/>
                 </svg>
-                <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">RAW Grade</span>
-                    <span class="block text-xs font-black text-[#0F0D2E]">Photo Retouch</span>
-                </div>
             </div>
 
             <div class="mb-8">
@@ -433,19 +483,30 @@
             </div>
         </section>
 
-        <!-- SECTION 3: THUMBNAILS & POSTERS (Edge-Peeking Clapperboard) -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
-            <div class="edge-peek-badge right-5 sm:right-12 float-gear" style="animation-delay: 1.2s;">
-                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="10" y="26" width="44" height="28" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
-                    <path d="M10 26L52 14L55 23L13 35L10 26Z" fill="#0F0D2E"/>
-                    <path d="M20 23L24 31M32 20L36 28M44 17L48 25" stroke="#FFFFFF" stroke-width="3"/>
-                    <path d="M18 38H46M18 45H34" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <!-- SECTION 3: THUMBNAILS & POSTERS (CHARACTER 4: ESPORTS GAMER WITH HEADPHONES & CLAPPERBOARD) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            
+            <!-- Esports Gamer Mascot Sitting on Border -->
+            <div class="edge-character right-4 sm:right-12 -top-[68px] char-sit" style="animation-delay: 1.2s;">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Gamer Body -->
+                    <rect x="44" y="48" width="40" height="34" rx="10" fill="#4338CA" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <!-- Head -->
+                    <circle cx="64" cy="30" r="17" fill="#FFE4E6" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <!-- Gaming Headphones -->
+                    <path d="M45 30C45 16 83 16 83 30" stroke="#0F0D2E" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="41" y="24" width="7" height="14" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <rect x="80" y="24" width="7" height="14" rx="3" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <!-- Excited Eyes -->
+                    <path d="M55 29L59 32L55 35" stroke="#0F0D2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M73 29L69 32L73 35" stroke="#0F0D2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Sitting Feet on Border -->
+                    <rect x="46" y="78" width="14" height="12" rx="5" fill="#0F0D2E"/>
+                    <rect x="68" y="78" width="14" height="12" rx="5" fill="#0F0D2E"/>
+                    <!-- Clapperboard on Left -->
+                    <rect x="10" y="52" width="32" height="24" rx="3" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5"/>
+                    <path d="M10 52L40 42L43 49L13 59L10 52Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="2.5"/>
                 </svg>
-                <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">High-CTR</span>
-                    <span class="block text-xs font-black text-[#0F0D2E]">Posters & Art</span>
-                </div>
             </div>
 
             <div class="mb-8">
@@ -492,17 +553,31 @@
             </div>
         </section>
 
-        <!-- SECTION 4: LOGO & MASCOT BRANDING (Edge-Peeking Crown) -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
-            <div class="edge-peek-badge left-5 sm:left-12 float-gear" style="animation-delay: 1.8s;">
-                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 44L16 20L28 30L32 14L36 30L48 20L52 44H12Z" fill="#F59E0B" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
-                    <rect x="12" y="48" width="40" height="6" rx="2" fill="#0F0D2E"/>
+        <!-- SECTION 4: LOGO & MASCOT BRANDING (CHARACTER 5: ROYAL CROWNED KITSUNE SPIRIT ON BORDER) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            
+            <!-- Royal Kitsune Mascot Sitting on Border -->
+            <div class="edge-character left-4 sm:left-12 -top-[68px] char-sit" style="animation-delay: 1.8s;">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Fox Ears -->
+                    <path d="M44 32L38 10L56 22Z" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M84 32L90 10L72 22Z" fill="#0F0D2E" stroke="#0F0D2E" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Mini Gold Crown Between Ears -->
+                    <path d="M56 20L59 11L64 16L69 11L72 20H56Z" fill="#FACC15" stroke="#0F0D2E" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Kitsune Head -->
+                    <circle cx="64" cy="36" r="18" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3.5"/>
+                    <!-- Indigo Cheek Markings -->
+                    <path d="M48 38L54 40M80 38L74 40" stroke="#4338CA" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Eyes -->
+                    <circle cx="57" cy="35" r="2.5" fill="#0F0D2E"/>
+                    <circle cx="71" cy="35" r="2.5" fill="#0F0D2E"/>
+                    <!-- Body + Fluffy Tail -->
+                    <path d="M82 78C98 78 110 64 104 48C96 52 88 62 82 70" fill="#0EA5E9" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="48" y="52" width="32" height="32" rx="12" fill="#0F0D2E"/>
+                    <!-- Paws Resting on Border -->
+                    <ellipse cx="55" cy="84" rx="7" ry="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
+                    <ellipse cx="73" cy="84" rx="7" ry="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
                 </svg>
-                <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-amber-600 leading-none">Vector Art</span>
-                    <span class="block text-xs font-black text-[#0F0D2E]">Pro Identity</span>
-                </div>
             </div>
 
             <div class="mb-8">
@@ -811,7 +886,7 @@
         </div>
     </footer>
 
-    <!-- Floating Official Social Media Dock (Compact Bottom-Right) -->
+    <!-- Floating Official Social Media Dock -->
     <div class="fixed bottom-3 right-3 z-40 bg-white/95 backdrop-blur-md border-2 border-[#0F0D2E] rounded-2xl px-2.5 py-1.5 shadow-[3px_3px_0px_#0F0D2E,0_6px_18px_rgba(67,56,202,0.25)] flex items-center gap-2">
         <span class="text-[9px] font-black uppercase tracking-wider text-[#0F0D2E] hidden sm:inline border-r-2 border-slate-200 pr-2">Socials</span>
         <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" title="YouTube Studio" class="w-7 h-7 rounded-lg bg-red-600 text-white hover:scale-110 flex items-center justify-center transition">
