@@ -17,9 +17,17 @@
 
     <style>
         :root {
-            --brand-navy: #121036;
-            --brand-indigo: #3B34B5;
-            --bg-paper: #F9F9FB;
+            --brand-navy: #0F0D2E;
+            --brand-indigo: #4338CA;
+            --glow-cyan: #0EA5E9;
+            --glow-purple: #6366F1;
+            --bg-paper: #F8FAFC;
+        }
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
         }
         body {
             background-color: var(--bg-paper);
@@ -33,24 +41,82 @@
         .font-mono-tech {
             font-family: 'JetBrains Mono', monospace;
         }
+
+        /* Ambient Glowing Orbs in Background (VFX Atmosphere on White) */
+        .vfx-orb-1 {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 70%);
+            filter: blur(50px);
+            pointer-events: none;
+            z-index: 0;
+            animation: driftOrb 12s ease-in-out infinite alternate;
+        }
+        .vfx-orb-2 {
+            position: fixed;
+            bottom: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+            animation: driftOrb 15s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes driftOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 25px) scale(1.12); }
+        }
+
         /* Subtle Halftone Manga Paper Grid */
         .bg-editorial-grid {
             background-size: 32px 32px;
-            background-image: 
-                radial-gradient(rgba(18, 16, 54, 0.08) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(15, 13, 46, 0.09) 1.2px, transparent 1.2px);
         }
-        /* Bold Manga/Anime Editorial Panel Cards */
+
+        /* Ultra Smooth Manga + Neon VFX Glow Card */
         .manga-card {
-            background: #FFFFFF;
-            border: 2.5px solid var(--brand-navy);
-            box-shadow: 5px 5px 0px var(--brand-navy);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--brand-navy);
+            box-shadow: 5px 5px 0px var(--brand-navy), 0 10px 30px -10px rgba(67, 56, 202, 0.22);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.35s ease;
         }
         .manga-card:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 8px 8px 0px var(--brand-indigo);
+            transform: translate(-3px, -5px);
             border-color: var(--brand-indigo);
+            box-shadow: 7px 7px 0px var(--brand-indigo), 0 18px 40px -8px rgba(14, 165, 233, 0.38);
         }
+
+        /* Glowing Text Gradient Animation */
+        .vfx-gradient-text {
+            background: linear-gradient(90deg, #3B34B5, #0EA5E9, #7C3AED, #3B34B5);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineFlow 4s linear infinite;
+            filter: drop-shadow(0 4px 14px rgba(59, 52, 181, 0.25));
+        }
+        @keyframes shineFlow {
+            to { background-position: 200% center; }
+        }
+
+        /* Transparent Logo Drop-Shadow VFX Glow */
+        .logo-vfx-glow {
+            filter: drop-shadow(0 6px 18px rgba(67, 56, 202, 0.35)) drop-shadow(0 0 8px rgba(14, 165, 233, 0.25));
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+        }
+        .logo-vfx-glow:hover {
+            transform: scale(1.06) rotate(-1deg);
+            filter: drop-shadow(0 10px 26px rgba(67, 56, 202, 0.55)) drop-shadow(0 0 14px rgba(14, 165, 233, 0.45));
+        }
+
         /* Slanted Section Ribbon Banner */
         .slanted-ribbon {
             background: var(--brand-navy);
@@ -59,127 +125,138 @@
             display: inline-block;
             padding: 4px 16px;
             border: 2px solid var(--brand-navy);
-            box-shadow: 3px 3px 0px var(--brand-indigo);
+            box-shadow: 3px 3px 0px var(--brand-indigo), 0 4px 15px rgba(67, 56, 202, 0.3);
         }
         .slanted-ribbon span {
             display: inline-block;
             transform: skewX(10deg);
         }
+
+        .tab-btn {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
         .tab-btn.active {
             background-color: var(--brand-navy);
             color: #FFFFFF;
-            box-shadow: 2px 2px 0px var(--brand-indigo);
+            box-shadow: 2px 2px 0px var(--brand-indigo), 0 4px 12px rgba(67, 56, 202, 0.3);
         }
+
         /* Edge Peeking Badge Styling */
         .edge-peek-badge {
             position: absolute;
-            top: -30px;
+            top: -28px;
             background: #FFFFFF;
-            border: 2.5px solid var(--brand-navy);
+            border: 2px solid var(--brand-navy);
             border-radius: 14px;
-            padding: 7px 14px;
-            box-shadow: 4px 4px 0px var(--brand-navy);
+            padding: 6px 13px;
+            box-shadow: 4px 4px 0px var(--brand-navy), 0 8px 20px rgba(67, 56, 202, 0.25);
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             z-index: 20;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .edge-peek-badge:hover {
-            transform: translateY(-4px) rotate(-2deg);
+            transform: translateY(-5px) rotate(-2deg);
         }
         @keyframes floatGear {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
+            50% { transform: translateY(-6px); }
         }
         .float-gear {
-            animation: floatGear 3.2s ease-in-out infinite;
+            animation: floatGear 3.5s ease-in-out infinite;
         }
-        /* Game-Style Vertical Side Version HUD */
+
+        /* Game-Style Vertical Side Version HUD (Compact & Clean on Mobile) */
         .game-version-hud {
             position: fixed;
             left: 0;
-            top: 50%;
+            top: 46%;
             transform: translateY(-50%);
             writing-mode: vertical-rl;
             text-orientation: mixed;
             z-index: 45;
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
             border: 2px solid var(--brand-navy);
             border-left: none;
-            border-radius: 0 12px 12px 0;
-            padding: 12px 6px;
-            box-shadow: 3px 3px 0px var(--brand-navy);
+            border-radius: 0 10px 10px 0;
+            padding: 10px 4px;
+            box-shadow: 3px 3px 0px var(--brand-navy), 0 0 16px rgba(67, 56, 202, 0.25);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .game-version-hud:hover {
-            padding-left: 10px;
+            padding-left: 8px;
             background: var(--brand-navy);
             color: #FFFFFF;
-            box-shadow: 4px 4px 0px var(--brand-indigo);
+            box-shadow: 4px 4px 0px var(--brand-indigo), 0 0 22px rgba(14, 165, 233, 0.5);
         }
     </style>
 </head>
-<body class="bg-[#F9F9FB] text-[#121036] bg-editorial-grid selection:bg-[#3B34B5] selection:text-white">
+<body class="bg-[#F8FAFC] text-[#0F0D2E] bg-editorial-grid selection:bg-[#4338CA] selection:text-white relative">
+
+    <!-- Ambient VFX Glow Orbs -->
+    <div class="vfx-orb-1"></div>
+    <div class="vfx-orb-2"></div>
 
     <!-- Game-Style Vertical Side Version HUD (Left Edge) -->
-    <button onclick="toggleVersionModal()" title="Click for Patch Notes & Build Info" class="game-version-hud flex items-center gap-2 font-mono-tech text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-        <span>VER 2.4.0 // AEX-OS</span>
+    <button onclick="toggleVersionModal()" title="Click for Patch Notes & Build Info" class="game-version-hud flex items-center gap-1.5 font-mono-tech text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+        <span>v2.5 // VFX-PRO</span>
     </button>
 
-    <!-- Game Patch Notes Modal (Opens when clicking Side Version HUD) -->
-    <div id="version-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <!-- Game Patch Notes Modal -->
+    <div id="version-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
         <div class="manga-card bg-white rounded-2xl max-w-sm w-full p-6 relative">
-            <button onclick="toggleVersionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#121036] hover:text-white flex items-center justify-center font-black transition">
+            <button onclick="toggleVersionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#0F0D2E] hover:text-white flex items-center justify-center font-black transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="flex items-center gap-2 mb-3">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span class="font-mono-tech text-xs font-extrabold text-[#3B34B5] uppercase">System Build Info</span>
+                <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#121036] mb-1">AEX LABS v2.4.0</h4>
-            <p class="text-xs text-slate-500 font-semibold mb-4">White Editorial Studio Release • Server Online</p>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v2.5.0</h4>
+            <p class="text-xs text-slate-500 font-semibold mb-4">VFX Glow Edition • Ultra-Smooth Engine</p>
             
-            <div class="bg-slate-50 border-2 border-[#121036] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
-                <p><span class="text-[#3B34B5] font-black">[+]</span> Official AEX Emblem & Manga Grid UI</p>
-                <p><span class="text-[#3B34B5] font-black">[+]</span> Edge-Peeking Studio Gear Badges</p>
-                <p><span class="text-[#3B34B5] font-black">[+]</span> Live Rate Calculator & WhatsApp Desk</p>
+            <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
+                <p><span class="text-[#4338CA] font-black">[+]</span> Transparent Official Emblem with Neon Glow</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Ambient Indigo/Cyan VFX Orbs & Smooth Physics</p>
+                <p><span class="text-[#4338CA] font-black">[+]</span> Edge-Peeking Studio Gear Badges</p>
                 <p><span class="text-emerald-600 font-black">[●]</span> Status: Accepting Orders (24-48h Delivery)</p>
             </div>
-            <button onclick="toggleVersionModal()" class="w-full bg-[#121036] text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-[#3B34B5] transition">
+            <button onclick="toggleVersionModal()" class="w-full bg-[#0F0D2E] text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-[#4338CA] transition">
                 Close HUD
             </button>
         </div>
     </div>
 
     <!-- Top Announcement Strip -->
-    <div class="bg-[#121036] text-white text-[11px] sm:text-xs py-2 px-4 text-center font-semibold tracking-wide border-b-2 border-[#3B34B5]">
-        ⚡ CREATOR RETAINER OFFER: <span class="text-amber-300 font-extrabold">5% OFF</span> ON 1-WEEK HIRE &nbsp;|&nbsp; <span class="text-indigo-300 font-extrabold">10% OFF</span> ON 1-MONTH HIRE!
+    <div class="relative z-40 bg-[#0F0D2E] text-white text-[10px] sm:text-xs py-2 px-4 text-center font-semibold tracking-wide border-b-2 border-[#4338CA]">
+        ⚡ CREATOR RETAINER: <span class="text-amber-300 font-extrabold">5% OFF</span> ON 1-WEEK &nbsp;|&nbsp; <span class="text-sky-300 font-extrabold">10% OFF</span> ON 1-MONTH HIRE!
     </div>
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-[#121036]">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex justify-between items-center">
-            <a href="#" onclick="switchTab('portfolio')" class="flex items-center gap-3 group">
-                <img src="aex-logo.png" alt="AEX Labs Logo" class="h-11 sm:h-12 w-auto object-contain rounded-lg transition transform group-hover:scale-105">
-                <div class="hidden xs:block border-l-2 border-slate-200 pl-3">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-[#0F0D2E] shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex justify-between items-center">
+            <a href="#" onclick="switchTab('portfolio')" class="flex items-center gap-2.5 group">
+                <img src="aex-logo.png" alt="AEX Labs Logo" class="h-10 sm:h-12 w-auto object-contain logo-vfx-glow">
+                <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#121036] leading-none">AEX <span class="text-[#3B34B5]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-slate-100 border border-[#121036] px-1.5 py-0.5 rounded text-[#121036]">v2.4</span>
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v2.5</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
             </a>
 
             <!-- Page Switcher Tabs -->
-            <div class="flex bg-slate-100 p-1 rounded-xl border-2 border-[#121036]">
-                <button onclick="switchTab('portfolio')" id="tab-portfolio-btn" class="tab-btn active px-3.5 sm:px-5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider transition">
-                    <i class="fa-solid fa-film mr-1.5"></i>Showcase
+            <div class="flex bg-slate-100 p-1 rounded-xl border-2 border-[#0F0D2E]">
+                <button onclick="switchTab('portfolio')" id="tab-portfolio-btn" class="tab-btn active px-3 sm:px-5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-film mr-1"></i>Showcase
                 </button>
-                <button onclick="switchTab('services')" id="tab-services-btn" class="tab-btn px-3.5 sm:px-5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider text-[#121036] hover:bg-slate-200 transition">
-                    <i class="fa-solid fa-tags mr-1.5"></i>Rates & Order
+                <button onclick="switchTab('services')" id="tab-services-btn" class="tab-btn px-3 sm:px-5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] hover:bg-slate-200">
+                    <i class="fa-solid fa-tags mr-1"></i>Rates & Order
                 </button>
             </div>
         </div>
@@ -188,13 +265,13 @@
     <!-- ========================================== -->
     <!-- TAB 1: PORTFOLIO SHOWCASE PAGE -->
     <!-- ========================================== -->
-    <main id="portfolio-view" class="block">
+    <main id="portfolio-view" class="relative z-10 block">
         
-        <!-- Hero Section with Official Logo Showcase -->
-        <section class="max-w-6xl mx-auto px-4 pt-10 pb-14" data-aos="fade-up">
-            <div class="manga-card rounded-3xl p-6 sm:p-12 bg-white relative overflow-hidden">
-                <!-- Diagonal Accent Corner -->
-                <div class="hidden md:block absolute -right-16 -top-16 w-64 h-64 bg-[#3B34B5]/10 rotate-45 pointer-events-none"></div>
+        <!-- Hero Section with Transparent Glowing Emblem -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-8 pb-12" data-aos="fade-up" data-aos-duration="700">
+            <div class="manga-card rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+                <!-- Glowing Radial Spotlight Behind Logo -->
+                <div class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-[#4338CA]/20 via-[#0EA5E9]/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <!-- Left Content -->
@@ -202,27 +279,28 @@
                         <div class="slanted-ribbon mb-5">
                             <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest">Official Creative Studio</span>
                         </div>
-                        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#121036] leading-[1.1] mb-5">
+                        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0F0D2E] leading-[1.1] mb-5">
                             VISIONARY EDITS & <br/>
-                            <span class="text-[#3B34B5]">NEXT-GEN VFX</span>
+                            <span class="vfx-gradient-text">NEXT-GEN VFX</span>
                         </h2>
-                        <p class="text-slate-600 text-sm sm:text-base font-medium mb-7 max-w-xl mx-auto md:mx-0">
-                            Speed montages, motion blur flow, high-CTR gaming thumbnails, and royal mascot identities engineered to make your content stand out.
+                        <p class="text-slate-600 text-xs sm:text-base font-medium mb-7 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                            Speed montages, motion blur flow, high-CTR gaming thumbnails, and royal mascot identities engineered with studio-grade glow & VFX.
                         </p>
                         <div class="flex justify-center md:justify-start gap-3 flex-wrap">
-                            <button onclick="switchTab('services')" class="bg-[#121036] text-white px-7 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-[#121036] shadow-[4px_4px_0px_#3B34B5] hover:translate-y-[-2px] transition">
+                            <button onclick="switchTab('services')" class="bg-[#0F0D2E] text-white px-6 sm:px-7 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-[#0F0D2E] shadow-[4px_4px_0px_#4338CA,0_8px_20px_rgba(67,56,202,0.35)] hover:translate-y-[-3px] transition-all duration-300">
                                 <i class="fa-solid fa-bolt mr-2 text-amber-300"></i>Book Project Now
                             </button>
-                            <a href="#video-works" class="bg-white text-[#121036] px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-[#121036] hover:bg-slate-50 transition">
+                            <a href="#video-works" class="bg-white text-[#0F0D2E] px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-[#0F0D2E] hover:bg-slate-50 hover:translate-y-[-3px] transition-all duration-300">
                                 Explore Works <i class="fa-solid fa-arrow-down ml-1.5"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Right Official Logo Frame -->
-                    <div class="md:col-span-5 flex justify-center">
-                        <div class="p-4 sm:p-6 bg-[#F9F9FB] border-2 border-[#121036] rounded-2xl shadow-[6px_6px_0px_#3B34B5] max-w-xs w-full">
-                            <img src="aex-logo.png" alt="AEX Labs Official Emblem" class="w-full h-auto object-contain rounded-xl">
+                    <!-- Right Transparent Logo Frame (No Box Background, Pure Floating Glow!) -->
+                    <div class="md:col-span-5 flex justify-center items-center py-2">
+                        <div class="relative flex items-center justify-center max-w-[260px] sm:max-w-[300px] w-full">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#4338CA]/25 to-[#0EA5E9]/25 rounded-full blur-2xl scale-90 animate-pulse"></div>
+                            <img src="aex-logo.png" alt="AEX Labs Official Emblem" class="relative z-10 w-full h-auto object-contain logo-vfx-glow float-gear">
                         </div>
                     </div>
                 </div>
@@ -230,50 +308,50 @@
         </section>
 
         <!-- Stats Strip -->
-        <section class="max-w-6xl mx-auto px-4 pb-20">
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-20" data-aos="fade-up" data-aos-delay="100">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div class="manga-card p-5 rounded-2xl">
-                    <h3 class="text-3xl font-black text-[#121036]">200+</h3>
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Projects Delivered</p>
+                    <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">200+</h3>
+                    <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Projects Delivered</p>
                 </div>
                 <div class="manga-card p-5 rounded-2xl">
-                    <h3 class="text-3xl font-black text-[#3B34B5]">250K+</h3>
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Organic Views</p>
+                    <h3 class="text-2xl sm:text-3xl font-black vfx-gradient-text">250K+</h3>
+                    <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Organic Views</p>
                 </div>
                 <div class="manga-card p-5 rounded-2xl">
-                    <h3 class="text-3xl font-black text-[#121036]">4K 60FPS</h3>
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Master Quality</p>
+                    <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">4K 60FPS</h3>
+                    <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Master Quality</p>
                 </div>
                 <div class="manga-card p-5 rounded-2xl">
-                    <h3 class="text-3xl font-black text-emerald-600">24-48h</h3>
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Fast Turnaround</p>
+                    <h3 class="text-2xl sm:text-3xl font-black text-emerald-600">24-48h</h3>
+                    <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">Fast Turnaround</p>
                 </div>
             </div>
         </section>
 
         <!-- SECTION 1: VIDEO EDITS (Edge-Peeking Cinema Camera) -->
-        <section id="video-works" class="max-w-6xl mx-auto px-4 pt-14 pb-16 border-t-4 border-[#121036] relative">
-            <div class="edge-peek-badge right-6 sm:right-12 float-gear">
-                <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="24" width="36" height="24" rx="4" fill="#3B34B5" stroke="#121036" stroke-width="3"/>
-                    <circle cx="18" cy="15" r="7" fill="#FFFFFF" stroke="#121036" stroke-width="3"/>
-                    <circle cx="33" cy="15" r="7" fill="#FFFFFF" stroke="#121036" stroke-width="3"/>
-                    <path d="M44 30L56 23V49L44 42V30Z" fill="#121036"/>
-                    <circle cx="26" cy="36" r="5" fill="#FFFFFF" stroke="#121036" stroke-width="2.5"/>
+        <section id="video-works" class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            <div class="edge-peek-badge right-5 sm:right-12 float-gear">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="24" width="36" height="24" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
+                    <circle cx="18" cy="15" r="7" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
+                    <circle cx="33" cy="15" r="7" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
+                    <path d="M44 30L56 23V49L44 42V30Z" fill="#0F0D2E"/>
+                    <circle cx="26" cy="36" r="5" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="2.5"/>
                 </svg>
                 <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#3B34B5] leading-none">60FPS Render</span>
-                    <span class="block text-xs font-black text-[#121036]">VFX & Montages</span>
+                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">60FPS Render</span>
+                    <span class="block text-xs font-black text-[#0F0D2E]">VFX & Montages</span>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                 <div>
                     <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 01</span></div>
-                    <h3 class="text-2xl sm:text-4xl font-black text-[#121036]">Video Edits & Montages</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm font-medium">Velocity sync, motion blur, shake FX, and impact grading.</p>
+                    <h3 class="text-2xl sm:text-4xl font-black text-[#0F0D2E]">Video Edits & Montages</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm font-medium">Velocity sync, motion blur, shake FX, and impact glow grading.</p>
                 </div>
-                <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="mt-3 sm:mt-0 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#3B34B5] hover:underline">
+                <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="mt-3 sm:mt-0 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#4338CA] hover:underline">
                     More on YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
@@ -295,163 +373,164 @@
         </section>
 
         <!-- SECTION 2: PHOTO EDITING (Edge-Peeking DSLR Camera) -->
-        <section class="max-w-6xl mx-auto px-4 pt-14 pb-16 border-t-4 border-[#121036] relative">
-            <div class="edge-peek-badge left-6 sm:left-12 float-gear" style="animation-delay: 0.7s;">
-                <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="20" width="48" height="32" rx="6" fill="#3B34B5" stroke="#121036" stroke-width="3"/>
-                    <path d="M22 20L26 12H38L42 20H22Z" fill="#121036"/>
-                    <circle cx="32" cy="36" r="10" fill="#FFFFFF" stroke="#121036" stroke-width="3"/>
-                    <circle cx="32" cy="36" r="4" fill="#3B34B5"/>
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            <div class="edge-peek-badge left-5 sm:left-12 float-gear" style="animation-delay: 0.7s;">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="20" width="48" height="32" rx="6" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
+                    <path d="M22 20L26 12H38L42 20H22Z" fill="#0F0D2E"/>
+                    <circle cx="32" cy="36" r="10" fill="#FFFFFF" stroke="#0F0D2E" stroke-width="3"/>
+                    <circle cx="32" cy="36" r="4" fill="#0EA5E9"/>
                     <circle cx="48" cy="27" r="2.5" fill="#FACC15"/>
                 </svg>
                 <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#3B34B5] leading-none">RAW Grade</span>
-                    <span class="block text-xs font-black text-[#121036]">Photo Retouch</span>
+                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">RAW Grade</span>
+                    <span class="block text-xs font-black text-[#0F0D2E]">Photo Retouch</span>
                 </div>
             </div>
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 02</span></div>
-                <h3 class="text-2xl sm:text-4xl font-black text-[#121036]">Photo Retouching & Grading</h3>
+                <h3 class="text-2xl sm:text-4xl font-black text-[#0F0D2E]">Photo Retouching & Grading</h3>
                 <p class="text-slate-600 text-xs sm:text-sm font-medium">Skin smoothening, mood tones, HDR color grading and portrait lighting.</p>
             </div>
             
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div class="manga-card p-4 rounded-2xl">
-                    <div class="w-full h-52 rounded-xl bg-slate-100 flex flex-col items-center justify-center border-2 border-[#121036] text-center p-4">
-                        <i class="fa-solid fa-wand-magic-sparkles text-3xl text-[#3B34B5] mb-2"></i>
-                        <span class="text-xs font-black text-[#121036] uppercase">Cinematic Color Grade</span>
+                    <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-3xl text-[#4338CA] mb-2 drop-shadow"></i>
+                        <span class="text-xs font-black text-[#0F0D2E] uppercase">Cinematic Color Grade</span>
                         <p class="text-[10px] text-slate-500 mt-1 font-semibold">Cyber & Teal-Orange Look</p>
                     </div>
                     <div class="flex justify-between items-center mt-3 px-1">
-                        <span class="text-xs font-extrabold text-[#121036]">Portrait Grading</span>
-                        <span class="text-[11px] font-black text-white bg-[#121036] px-2.5 py-0.5 rounded-md">₹21 Standard</span>
+                        <span class="text-xs font-extrabold text-[#0F0D2E]">Portrait Grading</span>
+                        <span class="text-[11px] font-black text-white bg-[#0F0D2E] px-2.5 py-0.5 rounded-md">₹21 Standard</span>
                     </div>
                 </div>
 
                 <div class="manga-card p-4 rounded-2xl">
-                    <div class="w-full h-52 rounded-xl bg-slate-100 flex flex-col items-center justify-center border-2 border-[#121036] text-center p-4">
-                        <i class="fa-solid fa-camera-retro text-3xl text-[#3B34B5] mb-2"></i>
-                        <span class="text-xs font-black text-[#121036] uppercase">Creative Manipulation</span>
-                        <p class="text-[10px] text-slate-500 mt-1 font-semibold">Background Swap & Lighting</p>
+                    <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
+                        <i class="fa-solid fa-camera-retro text-3xl text-[#0EA5E9] mb-2 drop-shadow"></i>
+                        <span class="text-xs font-black text-[#0F0D2E] uppercase">Creative Manipulation</span>
+                        <p class="text-[10px] text-slate-500 mt-1 font-semibold">Background Swap & Glow Lighting</p>
                     </div>
                     <div class="flex justify-between items-center mt-3 px-1">
-                        <span class="text-xs font-extrabold text-[#121036]">Special Manipulation</span>
-                        <span class="text-[11px] font-black text-white bg-[#3B34B5] px-2.5 py-0.5 rounded-md">₹51 Special</span>
+                        <span class="text-xs font-extrabold text-[#0F0D2E]">Special Manipulation</span>
+                        <span class="text-[11px] font-black text-white bg-[#4338CA] px-2.5 py-0.5 rounded-md">₹51 Special</span>
                     </div>
                 </div>
 
                 <div class="manga-card p-4 rounded-2xl">
-                    <div class="w-full h-52 rounded-xl bg-slate-100 flex flex-col items-center justify-center border-2 border-[#121036] text-center p-4">
-                        <i class="fa-solid fa-person-rays text-3xl text-[#3B34B5] mb-2"></i>
-                        <span class="text-xs font-black text-[#121036] uppercase">Esports Avatar Profile</span>
+                    <div class="w-full h-52 rounded-xl bg-gradient-to-tr from-indigo-50 to-sky-50 flex flex-col items-center justify-center border-2 border-[#0F0D2E] text-center p-4">
+                        <i class="fa-solid fa-person-rays text-3xl text-[#4338CA] mb-2 drop-shadow"></i>
+                        <span class="text-xs font-black text-[#0F0D2E] uppercase">Esports Avatar Profile</span>
                         <p class="text-[10px] text-slate-500 mt-1 font-semibold">Gamer Tag & Neon Overlays</p>
                     </div>
                     <div class="flex justify-between items-center mt-3 px-1">
-                        <span class="text-xs font-extrabold text-[#121036]">DP & Social Avatar</span>
-                        <span class="text-[11px] font-black text-white bg-[#3B34B5] px-2.5 py-0.5 rounded-md">₹51 Special</span>
+                        <span class="text-xs font-extrabold text-[#0F0D2E]">DP & Social Avatar</span>
+                        <span class="text-[11px] font-black text-white bg-[#4338CA] px-2.5 py-0.5 rounded-md">₹51 Special</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SECTION 3: THUMBNAILS & POSTERS (Edge-Peeking Clapperboard) -->
-        <section class="max-w-6xl mx-auto px-4 pt-14 pb-16 border-t-4 border-[#121036] relative">
-            <div class="edge-peek-badge right-6 sm:right-12 float-gear" style="animation-delay: 1.2s;">
-                <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="10" y="26" width="44" height="28" rx="4" fill="#3B34B5" stroke="#121036" stroke-width="3"/>
-                    <path d="M10 26L52 14L55 23L13 35L10 26Z" fill="#121036"/>
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            <div class="edge-peek-badge right-5 sm:right-12 float-gear" style="animation-delay: 1.2s;">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="26" width="44" height="28" rx="4" fill="#4338CA" stroke="#0F0D2E" stroke-width="3"/>
+                    <path d="M10 26L52 14L55 23L13 35L10 26Z" fill="#0F0D2E"/>
                     <path d="M20 23L24 31M32 20L36 28M44 17L48 25" stroke="#FFFFFF" stroke-width="3"/>
                     <path d="M18 38H46M18 45H34" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
                 </svg>
                 <div class="text-left">
-                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#3B34B5] leading-none">High-CTR</span>
-                    <span class="block text-xs font-black text-[#121036]">Posters & Art</span>
+                    <span class="block text-[9px] font-black uppercase tracking-wider text-[#4338CA] leading-none">High-CTR</span>
+                    <span class="block text-xs font-black text-[#0F0D2E]">Posters & Art</span>
                 </div>
             </div>
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 03</span></div>
-                <h3 class="text-2xl sm:text-4xl font-black text-[#121036]">Thumbnails & Event Posters</h3>
+                <h3 class="text-2xl sm:text-4xl font-black text-[#0F0D2E]">Thumbnails & Event Posters</h3>
                 <p class="text-slate-600 text-xs sm:text-sm font-medium">High-CTR clickable thumbnails and esports tournament schedule posters.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div class="manga-card p-5 rounded-2xl">
-                    <div class="w-full h-52 bg-[#121036] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#121036]">
-                        <div class="text-center p-4">
-                            <span class="bg-red-600 text-white font-black text-[10px] px-2.5 py-1 rounded tracking-wider uppercase mb-2 inline-block">100% Clickable</span>
+                    <div class="w-full h-52 bg-[#0F0D2E] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#0F0D2E]">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#4338CA]/40 to-transparent"></div>
+                        <div class="text-center p-4 relative z-10">
+                            <span class="bg-red-600 text-white font-black text-[10px] px-2.5 py-1 rounded tracking-wider uppercase mb-2 inline-block shadow">100% Clickable</span>
                             <h4 class="text-white text-lg font-black">High-CTR YouTube Thumbnails</h4>
                             <p class="text-slate-300 text-xs mt-1">Bold 3D typography, character cutout glow & expressions</p>
                         </div>
                     </div>
                     <div class="flex justify-between items-center mt-4">
                         <div>
-                            <span class="text-xs font-black text-[#121036]">YouTube Thumbnail</span>
+                            <span class="text-xs font-black text-[#0F0D2E]">YouTube Thumbnail</span>
                             <p class="text-[11px] text-slate-600 font-semibold">Regular: ₹51 | Special High-VFX: ₹101</p>
                         </div>
-                        <button onclick="openBookingFor('Thumbnail')" class="text-xs font-black uppercase bg-[#121036] text-white px-4 py-2 rounded-lg hover:bg-[#3B34B5] transition">Order</button>
+                        <button onclick="openBookingFor('Thumbnail')" class="text-xs font-black uppercase bg-[#0F0D2E] text-white px-4 py-2 rounded-lg hover:bg-[#4338CA] transition">Order</button>
                     </div>
                 </div>
 
                 <div class="manga-card p-5 rounded-2xl">
-                    <div class="w-full h-52 bg-[#3B34B5] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#121036]">
-                        <div class="text-center p-4">
-                            <span class="bg-[#121036] text-white font-black text-[10px] px-2.5 py-1 rounded tracking-wider uppercase mb-2 inline-block">Tournament Ready</span>
+                    <div class="w-full h-52 bg-gradient-to-br from-[#4338CA] to-[#0F0D2E] rounded-xl flex items-center justify-center relative overflow-hidden border-2 border-[#0F0D2E]">
+                        <div class="text-center p-4 relative z-10">
+                            <span class="bg-[#0F0D2E] text-sky-300 font-black text-[10px] px-2.5 py-1 rounded tracking-wider uppercase mb-2 inline-block border border-sky-400/30">Tournament Ready</span>
                             <h4 class="text-white text-lg font-black">Esports Tournament Posters</h4>
                             <p class="text-indigo-100 text-xs mt-1">Match schedules, team rosters, and prize pool creatives</p>
                         </div>
                     </div>
                     <div class="flex justify-between items-center mt-4">
                         <div>
-                            <span class="text-xs font-black text-[#121036]">Esports Match Poster</span>
+                            <span class="text-xs font-black text-[#0F0D2E]">Esports Match Poster</span>
                             <p class="text-[11px] text-slate-600 font-semibold">Regular: ₹51 | Special High-VFX: ₹101</p>
                         </div>
-                        <button onclick="openBookingFor('Poster')" class="text-xs font-black uppercase bg-[#121036] text-white px-4 py-2 rounded-lg hover:bg-[#3B34B5] transition">Order</button>
+                        <button onclick="openBookingFor('Poster')" class="text-xs font-black uppercase bg-[#0F0D2E] text-white px-4 py-2 rounded-lg hover:bg-[#4338CA] transition">Order</button>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SECTION 4: LOGO & MASCOT BRANDING (Edge-Peeking Crown) -->
-        <section class="max-w-6xl mx-auto px-4 pt-14 pb-16 border-t-4 border-[#121036] relative">
-            <div class="edge-peek-badge left-6 sm:left-12 float-gear" style="animation-delay: 1.8s;">
-                <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 44L16 20L28 30L32 14L36 30L48 20L52 44H12Z" fill="#F59E0B" stroke="#121036" stroke-width="3" stroke-linejoin="round"/>
-                    <rect x="12" y="48" width="40" height="6" rx="2" fill="#121036"/>
+        <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-16 border-t-4 border-[#0F0D2E] relative" data-aos="fade-up">
+            <div class="edge-peek-badge left-5 sm:left-12 float-gear" style="animation-delay: 1.8s;">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 44L16 20L28 30L32 14L36 30L48 20L52 44H12Z" fill="#F59E0B" stroke="#0F0D2E" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="12" y="48" width="40" height="6" rx="2" fill="#0F0D2E"/>
                 </svg>
                 <div class="text-left">
                     <span class="block text-[9px] font-black uppercase tracking-wider text-amber-600 leading-none">Vector Art</span>
-                    <span class="block text-xs font-black text-[#121036]">Pro Identity</span>
+                    <span class="block text-xs font-black text-[#0F0D2E]">Pro Identity</span>
                 </div>
             </div>
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 04</span></div>
-                <h3 class="text-2xl sm:text-4xl font-black text-[#121036]">Logo & Mascot Showcase</h3>
+                <h3 class="text-2xl sm:text-4xl font-black text-[#0F0D2E]">Logo & Mascot Showcase</h3>
                 <p class="text-slate-600 text-xs sm:text-sm font-medium">Official identity designs crafted for gaming creators and esports teams.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="manga-card p-5 rounded-2xl">
-                    <img src="logo1.png" alt="Gold Mascot Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#121036] mb-4">
+                    <img src="logo1.png" alt="Gold Mascot Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
-                            <h4 class="text-sm font-black text-[#121036]">Gold Mascot Identity</h4>
+                            <h4 class="text-sm font-black text-[#0F0D2E]">Gold Mascot Identity</h4>
                             <p class="text-xs text-slate-500 font-semibold">Vector Lineart & Royal Shield</p>
                         </div>
-                        <span class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-lg border-2 border-[#121036]">₹199 Standard</span>
+                        <span class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-lg border-2 border-[#0F0D2E]">₹199 Standard</span>
                     </div>
                 </div>
 
                 <div class="manga-card p-5 rounded-2xl">
-                    <img src="logo2.png" alt="Cyber Neon Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#121036] mb-4">
+                    <img src="logo2.png" alt="Cyber Neon Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
-                            <h4 class="text-sm font-black text-[#121036]">Cyber Neon Mascot</h4>
+                            <h4 class="text-sm font-black text-[#0F0D2E]">Cyber Neon Mascot</h4>
                             <p class="text-xs text-slate-500 font-semibold">Dual Lighting & 3D Depth Finish</p>
                         </div>
-                        <span class="text-xs font-black bg-indigo-100 text-[#121036] px-3 py-1 rounded-lg border-2 border-[#121036]">₹399 Premium 3D</span>
+                        <span class="text-xs font-black bg-indigo-100 text-[#0F0D2E] px-3 py-1 rounded-lg border-2 border-[#0F0D2E]">₹399 Premium 3D</span>
                     </div>
                 </div>
             </div>
@@ -461,10 +540,10 @@
     <!-- ========================================== -->
     <!-- TAB 2: PRICING & CUSTOMER SERVICE DESK -->
     <!-- ========================================== -->
-    <section id="services-view" class="hidden max-w-6xl mx-auto px-4 py-12">
+    <section id="services-view" class="relative z-10 hidden max-w-6xl mx-auto px-5 sm:px-6 py-12">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <div class="slanted-ribbon mb-3"><span class="text-xs font-black uppercase tracking-widest">Studio Rate Card</span></div>
-            <h2 class="text-3xl sm:text-5xl font-black text-[#121036] mt-1">Price Details & Booking</h2>
+            <h2 class="text-3xl sm:text-5xl font-black text-[#0F0D2E] mt-1">Price Details & Booking</h2>
             <p class="text-slate-600 text-xs sm:text-sm mt-2 font-medium">Clear pricing for videos, graphics, and long-term retainer discounts.</p>
         </div>
 
@@ -474,11 +553,11 @@
             <!-- Video Rates Card -->
             <div class="manga-card p-6 sm:p-8 rounded-3xl">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-11 h-11 rounded-xl bg-[#121036] text-white flex items-center justify-center font-bold text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-[#0F0D2E] text-white flex items-center justify-center font-bold text-lg shadow">
                         <i class="fa-solid fa-video"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-black text-[#121036]">Video Editing Rate Card</h3>
+                        <h3 class="text-lg font-black text-[#0F0D2E]">Video Editing Rate Card</h3>
                         <p class="text-xs text-slate-500 font-semibold">Priced transparently by final timeline duration</p>
                     </div>
                 </div>
@@ -486,31 +565,31 @@
                 <div class="space-y-3">
                     <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                         <span class="text-xs font-extrabold text-slate-800">0 to 30 Seconds Video</span>
-                        <span class="text-sm font-black text-[#121036]">₹151</span>
+                        <span class="text-sm font-black text-[#0F0D2E]">₹151</span>
                     </div>
-                    <div class="flex justify-between items-center p-3 bg-indigo-50 rounded-xl border-2 border-[#3B34B5]">
-                        <span class="text-xs font-extrabold text-[#121036]">0 to 1 Minute (60s Reel/Short)</span>
-                        <span class="text-sm font-black text-[#3B34B5]">₹251</span>
+                    <div class="flex justify-between items-center p-3 bg-indigo-50 rounded-xl border-2 border-[#4338CA]">
+                        <span class="text-xs font-extrabold text-[#0F0D2E]">0 to 1 Minute (60s Reel/Short)</span>
+                        <span class="text-sm font-black text-[#4338CA]">₹251</span>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                         <span class="text-xs font-extrabold text-slate-800">0 to 5 Minutes Video</span>
-                        <span class="text-sm font-black text-[#121036]">₹401</span>
+                        <span class="text-sm font-black text-[#0F0D2E]">₹401</span>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                         <span class="text-xs font-extrabold text-slate-800">0 to 10 Minutes Video</span>
-                        <span class="text-sm font-black text-[#121036]">₹701</span>
+                        <span class="text-sm font-black text-[#0F0D2E]">₹701</span>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                         <span class="text-xs font-extrabold text-slate-800">0 to 20 Minutes Video</span>
-                        <span class="text-sm font-black text-[#121036]">₹1,201</span>
+                        <span class="text-sm font-black text-[#0F0D2E]">₹1,201</span>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                         <span class="text-xs font-extrabold text-slate-800">0 to 30 Minutes Video</span>
-                        <span class="text-sm font-black text-[#121036]">₹1,501</span>
+                        <span class="text-sm font-black text-[#0F0D2E]">₹1,501</span>
                     </div>
-                    <div class="flex justify-between items-center p-3 bg-slate-100 rounded-xl border-2 border-[#121036]">
-                        <span class="text-xs font-extrabold text-[#121036]">30+ Minutes Video</span>
-                        <span class="text-xs font-black text-[#3B34B5] uppercase">Contact Us</span>
+                    <div class="flex justify-between items-center p-3 bg-slate-100 rounded-xl border-2 border-[#0F0D2E]">
+                        <span class="text-xs font-extrabold text-[#0F0D2E]">30+ Minutes Video</span>
+                        <span class="text-xs font-black text-[#4338CA] uppercase">Contact Us</span>
                     </div>
                 </div>
             </div>
@@ -519,11 +598,11 @@
             <div class="space-y-6">
                 <div class="manga-card p-6 sm:p-8 rounded-3xl">
                     <div class="flex items-center gap-3 mb-6">
-                        <div class="w-11 h-11 rounded-xl bg-[#3B34B5] text-white flex items-center justify-center font-bold text-lg">
+                        <div class="w-11 h-11 rounded-xl bg-[#4338CA] text-white flex items-center justify-center font-bold text-lg shadow">
                             <i class="fa-solid fa-image"></i>
                         </div>
                         <div>
-                            <h3 class="text-lg font-black text-[#121036]">Graphics & Creative Rates</h3>
+                            <h3 class="text-lg font-black text-[#0F0D2E]">Graphics & Creative Rates</h3>
                             <p class="text-xs text-slate-500 font-semibold">Thumbnails, photos, and esports branding</p>
                         </div>
                     </div>
@@ -531,31 +610,31 @@
                     <div class="space-y-3">
                         <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                             <div>
-                                <p class="text-xs font-extrabold text-[#121036]">Photo Retouching & Color</p>
+                                <p class="text-xs font-extrabold text-[#0F0D2E]">Photo Retouching & Color</p>
                                 <p class="text-[10px] text-slate-500 font-semibold">Regular: ₹21 | Special Edit: ₹51</p>
                             </div>
-                            <span class="text-sm font-black text-[#121036]">₹21 / ₹51</span>
+                            <span class="text-sm font-black text-[#0F0D2E]">₹21 / ₹51</span>
                         </div>
                         <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                             <div>
-                                <p class="text-xs font-extrabold text-[#121036]">Thumbnail / Poster Design</p>
+                                <p class="text-xs font-extrabold text-[#0F0D2E]">Thumbnail / Poster Design</p>
                                 <p class="text-[10px] text-slate-500 font-semibold">Regular: ₹51 | Special High-CTR: ₹101</p>
                             </div>
-                            <span class="text-sm font-black text-[#121036]">₹51 / ₹101</span>
+                            <span class="text-sm font-black text-[#0F0D2E]">₹51 / ₹101</span>
                         </div>
                         <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
                             <div>
-                                <p class="text-xs font-extrabold text-[#121036]">Mascot / Esports Logo</p>
+                                <p class="text-xs font-extrabold text-[#0F0D2E]">Mascot / Esports Logo</p>
                                 <p class="text-[10px] text-slate-500 font-semibold">Standard: ₹199 | Premium 3D: ₹399</p>
                             </div>
-                            <span class="text-sm font-black text-[#121036]">₹199 / ₹399</span>
+                            <span class="text-sm font-black text-[#0F0D2E]">₹199 / ₹399</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Retainer Discounts Banner -->
-                <div class="bg-[#121036] text-white p-6 rounded-3xl border-2 border-[#121036] shadow-[6px_6px_0px_#3B34B5]">
-                    <span class="bg-[#3B34B5] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md">Creator Retainers</span>
+                <div class="bg-[#0F0D2E] text-white p-6 rounded-3xl border-2 border-[#0F0D2E] shadow-[6px_6px_0px_#4338CA,0_12px_30px_rgba(67,56,202,0.3)]">
+                    <span class="bg-[#4338CA] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md">Creator Retainers</span>
                     <h4 class="text-lg font-black mt-3">Hire For Week / Month & Save</h4>
                     <p class="text-slate-300 text-xs mt-1 mb-4">Dedicated turnaround and priority renders for regular creators.</p>
                     
@@ -565,7 +644,7 @@
                             <p class="text-[11px] text-white font-bold">1-Week Hire</p>
                         </div>
                         <div class="bg-white/10 border border-white/20 p-3 rounded-2xl text-center">
-                            <span class="text-xl font-black text-indigo-300">10% OFF</span>
+                            <span class="text-xl font-black text-sky-300">10% OFF</span>
                             <p class="text-[11px] text-white font-bold">1-Month Hire</p>
                         </div>
                     </div>
@@ -579,25 +658,25 @@
         <div id="booking-section" class="manga-card p-6 sm:p-10 rounded-3xl">
             <div class="text-center max-w-xl mx-auto mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-xs font-black uppercase tracking-widest">Customer Service Desk</span></div>
-                <h3 class="text-2xl sm:text-3xl font-black text-[#121036] mt-1">Configure & Order Your Project</h3>
+                <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E] mt-1">Configure & Order Your Project</h3>
                 <p class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">Select choices to get instant estimation and send specifications directly to WhatsApp.</p>
             </div>
 
             <form onsubmit="handleOrderSubmission(event)" class="space-y-6 max-w-3xl mx-auto">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Your Name / Channel Name *</label>
-                        <input type="text" id="clientName" required placeholder="e.g. Ashwani / Team X" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-semibold">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Your Name / Channel Name *</label>
+                        <input type="text" id="clientName" required placeholder="e.g. Ashwani / Team X" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-semibold">
                     </div>
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">WhatsApp / Phone Number *</label>
-                        <input type="tel" id="clientPhone" required placeholder="+91 XXXXX XXXXX" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-semibold">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">WhatsApp / Phone Number *</label>
+                        <input type="tel" id="clientPhone" required placeholder="+91 XXXXX XXXXX" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-semibold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Select Primary Service *</label>
-                    <select id="mainService" onchange="updateFormDynamicFields()" required class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-bold">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Select Primary Service *</label>
+                    <select id="mainService" onchange="updateFormDynamicFields()" required class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-bold">
                         <option value="video">Video Editing & VFX Production</option>
                         <option value="photo">Photo Retouching & Color Grading</option>
                         <option value="poster">Poster / Tournament Schedule</option>
@@ -609,16 +688,16 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Editing Style / Category *</label>
-                        <select id="editingStyle" onchange="checkOtherField(this, 'otherStyleWrapper')" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-bold"></select>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Editing Style / Category *</label>
+                        <select id="editingStyle" onchange="checkOtherField(this, 'otherStyleWrapper')" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-bold"></select>
                         <div id="otherStyleWrapper" class="hidden mt-2">
-                            <input type="text" id="customStyleInput" placeholder="Specify your custom style..." class="w-full bg-white border-2 border-[#3B34B5] rounded-xl px-4 py-2.5 text-xs text-[#121036] font-semibold focus:outline-none">
+                            <input type="text" id="customStyleInput" placeholder="Specify your custom style..." class="w-full bg-white border-2 border-[#4338CA] rounded-xl px-4 py-2.5 text-xs text-[#0F0D2E] font-semibold focus:outline-none">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Aspect Ratio / Format *</label>
-                        <select id="aspectRatio" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-bold">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Aspect Ratio / Format *</label>
+                        <select id="aspectRatio" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-bold">
                             <option value="9:16 (Vertical Reel/Short)">9:16 (Vertical Reels / Shorts / TikTok)</option>
                             <option value="16:9 (Landscape YouTube)">16:9 (Landscape / YouTube Standard)</option>
                             <option value="1:1 (Square Post)">1:1 (Square / Instagram Post)</option>
@@ -630,13 +709,13 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5" id="tierLabel">Duration & Price *</label>
-                        <select id="packageTier" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-bold"></select>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5" id="tierLabel">Duration & Price *</label>
+                        <select id="packageTier" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-bold"></select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Hire Plan (Discount Offer)</label>
-                        <select id="hirePlan" class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-bold">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Hire Plan (Discount Offer)</label>
+                        <select id="hirePlan" class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-bold">
                             <option value="Single Project (Regular Rate)">Single Project (Regular Rate)</option>
                             <option value="1-Week Hire (5% Discount Applied)">1-Week Hire (🔥 5% Flat Discount)</option>
                             <option value="1-Month Hire (10% Discount Applied)">1-Month Hire (👑 10% Flat Discount)</option>
@@ -645,11 +724,11 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-[#121036] mb-1.5">Instructions / Music Link / References</label>
-                    <textarea id="clientNotes" rows="3" placeholder="Tell us about specific songs, reference links, special texts or ideas..." class="w-full bg-slate-50 border-2 border-[#121036] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#3B34B5] focus:bg-white transition text-[#121036] font-semibold"></textarea>
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-[#0F0D2E] mb-1.5">Instructions / Music Link / References</label>
+                    <textarea id="clientNotes" rows="3" placeholder="Tell us about specific songs, reference links, special texts or ideas..." class="w-full bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#4338CA] focus:bg-white transition text-[#0F0D2E] font-semibold"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-[#121036] hover:bg-[#3B34B5] text-white font-black py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider border-2 border-[#121036] shadow-[4px_4px_0px_#3B34B5] transition flex items-center justify-center gap-2">
+                <button type="submit" class="w-full bg-[#0F0D2E] hover:bg-[#4338CA] text-white font-black py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider border-2 border-[#0F0D2E] shadow-[4px_4px_0px_#4338CA,0_10px_25px_rgba(67,56,202,0.3)] transition-all duration-300 flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-xl text-emerald-400"></i> Place Order via WhatsApp
                 </button>
             </form>
@@ -659,97 +738,102 @@
     <!-- ========================================== -->
     <!-- DUAL ACCOUNTS & OFFICIAL CHANNELS SECTION -->
     <!-- ========================================== -->
-    <footer class="bg-white border-t-4 border-[#121036] mt-20 pt-16 pb-24">
-        <div class="max-w-6xl mx-auto px-4">
+    <footer class="relative z-10 bg-white/95 backdrop-blur-md border-t-4 border-[#0F0D2E] mt-20 pt-16 pb-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6">
             <div class="text-center max-w-xl mx-auto mb-12">
                 <div class="slanted-ribbon mb-2"><span class="text-xs font-black uppercase tracking-widest">Connect With Us</span></div>
-                <h3 class="text-2xl sm:text-3xl font-black text-[#121036] mt-1">Official Network & Channels</h3>
+                <h3 class="text-2xl sm:text-3xl font-black text-[#0F0D2E] mt-1">Official Network & Channels</h3>
                 <p class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">Direct access to our business and personal creative channels.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                 
                 <!-- Instagram Column -->
-                <div class="manga-card p-6 rounded-2xl bg-[#F9F9FB]">
-                    <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#121036]">
+                <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
+                    <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
                         <i class="fa-brands fa-instagram"></i>
                     </div>
-                    <h4 class="font-black text-sm text-[#121036] mb-3 uppercase">Instagram Handles</h4>
+                    <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">Instagram Handles</h4>
                     <div class="space-y-2.5">
-                        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-pink-50 transition">
+                        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-pink-50 transition">
                             <span class="text-[10px] font-black text-pink-600 uppercase block">Official Business</span>
-                            <span class="text-xs font-extrabold text-[#121036]">@aexlabs.business <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E]">@aexlabs.business <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
                         </a>
-                        <a href="https://www.instagram.com/prakash_.72_x?igsh=MTRvMTRqMGE2eDIyZA==" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-slate-100 transition">
+                        <a href="https://www.instagram.com/prakash_.72_x?igsh=MTRvMTRqMGE2eDIyZA==" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-slate-100 transition">
                             <span class="text-[10px] font-black text-slate-500 uppercase block">Personal Profile</span>
-                            <span class="text-xs font-extrabold text-[#121036]">@prakash_.72_x <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E]">@prakash_.72_x <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
                         </a>
                     </div>
                 </div>
 
                 <!-- YouTube Column -->
-                <div class="manga-card p-6 rounded-2xl bg-[#F9F9FB]">
-                    <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#121036]">
+                <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
+                    <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
                         <i class="fa-brands fa-youtube"></i>
                     </div>
-                    <h4 class="font-black text-sm text-[#121036] mb-3 uppercase">YouTube Channels</h4>
+                    <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">YouTube Channels</h4>
                     <div class="space-y-2.5">
-                        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-red-50 transition">
+                        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-red-50 transition">
                             <span class="text-[10px] font-black text-red-600 uppercase block">Studio & Showcase</span>
-                            <span class="text-xs font-extrabold text-[#121036]">@aexlabs.business <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E]">@aexlabs.business <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
                         </a>
-                        <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-slate-100 transition">
+                        <a href="https://youtube.com/@cool_x_ashwani?si=wELe1iyvP1gWQic3" target="_blank" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-slate-100 transition">
                             <span class="text-[10px] font-black text-slate-500 uppercase block">Gaming & Free Fire Edits</span>
-                            <span class="text-xs font-extrabold text-[#121036]">Cool x Ashwani <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E]">Cool x Ashwani <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Email Column -->
-                <div class="manga-card p-6 rounded-2xl bg-[#F9F9FB]">
-                    <div class="w-10 h-10 rounded-xl bg-[#3B34B5] text-white flex items-center justify-center text-lg mb-4 border-2 border-[#121036]">
+                <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC]">
+                    <div class="w-10 h-10 rounded-xl bg-[#4338CA] text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E]">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
-                    <h4 class="font-black text-sm text-[#121036] mb-3 uppercase">Direct Inquiries</h4>
+                    <h4 class="font-black text-sm text-[#0F0D2E] mb-3 uppercase">Direct Inquiries</h4>
                     <div class="space-y-2.5">
-                        <a href="mailto:aexlabs.business@gmail.com" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-indigo-50 transition">
-                            <span class="text-[10px] font-black text-[#3B34B5] uppercase block">Business & Commercial</span>
-                            <span class="text-xs font-extrabold text-[#121036] break-all">aexlabs.business@gmail.com</span>
+                        <a href="mailto:aexlabs.business@gmail.com" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-indigo-50 transition">
+                            <span class="text-[10px] font-black text-[#4338CA] uppercase block">Business & Commercial</span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E] break-all">aexlabs.business@gmail.com</span>
                         </a>
-                        <a href="mailto:ashwainipandey1904@gmail.com" class="block p-3 rounded-xl bg-white border-2 border-[#121036] hover:bg-slate-100 transition">
+                        <a href="mailto:ashwainipandey1904@gmail.com" class="block p-3 rounded-xl bg-white border-2 border-[#0F0D2E] hover:bg-slate-100 transition">
                             <span class="text-[10px] font-black text-slate-500 uppercase block">Personal Contact</span>
-                            <span class="text-xs font-extrabold text-[#121036] break-all">ashwainipandey1904@gmail.com</span>
+                            <span class="text-xs font-extrabold text-[#0F0D2E] break-all">ashwainipandey1904@gmail.com</span>
                         </a>
                     </div>
                 </div>
             </div>
 
             <div class="border-t-2 border-slate-200 pt-8 text-center text-xs text-slate-600">
-                <img src="aex-logo.png" alt="AEX Labs" class="h-10 w-auto mx-auto mb-3">
-                <p class="font-extrabold text-[#121036]">AEX Labs © 2026. All Rights Reserved.</p>
-                <p class="mt-1">Founder & Visual Director: <span class="font-black text-[#3B34B5]">Ashwani Pandey</span></p>
+                <img src="aex-logo.png" alt="AEX Labs" class="h-14 w-auto mx-auto mb-3 logo-vfx-glow">
+                <p class="font-extrabold text-[#0F0D2E]">AEX Labs © 2026. All Rights Reserved.</p>
+                <p class="mt-1">Founder & Visual Director: <span class="font-black text-[#4338CA]">Ashwani Pandey</span></p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Official Social Media Dock -->
-    <div class="fixed bottom-4 right-4 z-40 bg-white border-2 border-[#121036] rounded-2xl px-3.5 py-2 shadow-[4px_4px_0px_#121036] flex items-center gap-3">
-        <span class="text-[10px] font-black uppercase tracking-wider text-[#121036] hidden sm:inline border-r-2 border-slate-200 pr-2.5">Official Socials</span>
-        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" title="YouTube Studio" class="w-8 h-8 rounded-lg bg-red-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-youtube text-sm"></i>
+    <!-- Floating Official Social Media Dock (Compact Bottom-Right) -->
+    <div class="fixed bottom-3 right-3 z-40 bg-white/95 backdrop-blur-md border-2 border-[#0F0D2E] rounded-2xl px-2.5 py-1.5 shadow-[3px_3px_0px_#0F0D2E,0_6px_18px_rgba(67,56,202,0.25)] flex items-center gap-2">
+        <span class="text-[9px] font-black uppercase tracking-wider text-[#0F0D2E] hidden sm:inline border-r-2 border-slate-200 pr-2">Socials</span>
+        <a href="https://youtube.com/@aexlabs.business?si=0QLAU8FpFgHNqUkw" target="_blank" title="YouTube Studio" class="w-7 h-7 rounded-lg bg-red-600 text-white hover:scale-110 flex items-center justify-center transition">
+            <i class="fa-brands fa-youtube text-xs"></i>
         </a>
-        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" title="Instagram Business" class="w-8 h-8 rounded-lg bg-pink-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-instagram text-sm"></i>
+        <a href="https://www.instagram.com/aexlabs.business?rpxt=ZXplYzB4Zjh6Ynky" target="_blank" title="Instagram Business" class="w-7 h-7 rounded-lg bg-pink-600 text-white hover:scale-110 flex items-center justify-center transition">
+            <i class="fa-brands fa-instagram text-xs"></i>
         </a>
-        <a href="https://wa.me/919265511342" target="_blank" title="Direct WhatsApp" class="w-8 h-8 rounded-lg bg-emerald-600 text-white hover:scale-110 flex items-center justify-center transition">
-            <i class="fa-brands fa-whatsapp text-base"></i>
+        <a href="https://wa.me/919265511342" target="_blank" title="Direct WhatsApp" class="w-7 h-7 rounded-lg bg-emerald-600 text-white hover:scale-110 flex items-center justify-center transition">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
         </a>
     </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 600, once: true });
+        AOS.init({ 
+            duration: 650, 
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 40
+        });
 
         function toggleVersionModal() {
             const modal = document.getElementById('version-modal');
@@ -775,6 +859,7 @@
                 portfolioBtn.classList.remove('active');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            setTimeout(() => AOS.refresh(), 100);
         }
 
         function openBookingFor(category) {
