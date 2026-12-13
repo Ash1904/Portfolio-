@@ -264,6 +264,21 @@
             animation-play-state: paused;
             transform: scale(1.2) rotate(-6deg);
         }
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-pin-shake {
+            animation: pinShake 0.4s ease-in-out;
+        }
+        @keyframes modalPopIn {
+            0% { transform: scale(0.88) translateY(15px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .manga-modal-pop {
+            animation: modalPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
     </style>
     <!-- Google Analytics 4 (AEX Labs Live Tracking) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDYF4H2MS2"></script>
@@ -338,7 +353,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.1.0</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.1.1</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -366,7 +381,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.1.0</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.1.1</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -964,7 +979,7 @@
                 <div class="mt-4 flex justify-center">
                     <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v4.1.0 • MULTIVERSE EDITION</span>
+                        <span>BUILD v4.1.1 • MULTIVERSE EDITION</span>
                     </button>
                 </div>
             </div>
@@ -1252,6 +1267,41 @@
         updateFormDynamicFields();
     </script>
     <!-- ========================================== -->
+    <!-- 6-DIGIT SECURITY PIN GATE (AEX SHIELD)     -->
+    <!-- ========================================== -->
+    <div id="aex-pin-modal" class="hidden fixed inset-0 z-[110] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="pin-card-box" class="manga-card manga-modal-pop bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 relative border-4 border-[#0F0D2E] text-center">
+            <button onclick="closePinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#0F0D2E] hover:text-white flex items-center justify-center font-black transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-14 h-14 rounded-2xl bg-[#0F0D2E] text-white mx-auto mb-3 flex items-center justify-center text-2xl border-2 border-[#4338CA] shadow-[4px_4px_0px_#4338CA]">
+                <i class="fa-solid fa-shield-halved text-sky-300"></i>
+            </div>
+
+            <div class="slanted-ribbon mb-2">
+                <span class="text-[9px] font-black uppercase tracking-widest">AEX Security Protocol</span>
+            </div>
+            <h3 class="text-2xl font-black text-[#0F0D2E]">ENTER <span class="vfx-gradient-text">ACCESS PIN</span></h3>
+            <p class="text-[11px] text-slate-500 font-semibold mt-1 mb-5" id="pin-status-msg">Enter 6-digit founder passcode to unlock HUD</p>
+
+            <!-- 6-Digit Input Boxes -->
+            <div class="grid grid-cols-6 gap-2 mb-5" id="pin-inputs-container">
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+                <input type="password" inputmode="numeric" maxlength="1" class="aex-pin-digit w-full h-12 text-center text-xl font-mono-tech font-black bg-slate-50 border-2 border-[#0F0D2E] rounded-xl focus:outline-none focus:border-[#4338CA] focus:bg-indigo-50/40 shadow-[2px_2px_0px_#0F0D2E] transition" />
+            </div>
+
+            <button onclick="closePinModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-[#0F0D2E] font-black py-2.5 rounded-xl text-[11px] uppercase tracking-wider border-2 border-[#0F0D2E] transition">
+                Cancel & Go Back
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- SECRET AEX ADMIN HUD (5x TAP ON VERSION)   -->
     <!-- ========================================== -->
     <div id="aex-admin-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
@@ -1314,12 +1364,15 @@
         let versionTapCount = 0;
         let versionTapTimer = null;
 
+        const AEX_SECRET_PIN = "190408";
+        let pinLockedAttempt = false;
+
         function handleVersionBadgeClick() {
             versionTapCount++;
             clearTimeout(versionTapTimer);
             if (versionTapCount >= 5) {
                 versionTapCount = 0;
-                openAdminModal();
+                openPinModal();
             } else {
                 versionTapTimer = setTimeout(() => {
                     if (versionTapCount > 0 && versionTapCount < 5) {
@@ -1327,6 +1380,86 @@
                     }
                     versionTapCount = 0;
                 }, 450);
+            }
+        }
+
+        function openPinModal() {
+            pinLockedAttempt = false;
+            const modal = document.getElementById("aex-pin-modal");
+            const msg = document.getElementById("pin-status-msg");
+            const card = document.getElementById("pin-card-box");
+            const digits = document.querySelectorAll(".aex-pin-digit");
+            
+            msg.textContent = "Enter 6-digit founder passcode to unlock HUD";
+            msg.className = "text-[11px] text-slate-500 font-semibold mt-1 mb-5";
+            card.classList.remove("animate-pin-shake");
+            
+            digits.forEach(input => {
+                input.value = "";
+                input.disabled = false;
+                input.style.borderColor = "#0F0D2E";
+            });
+            
+            modal.classList.remove("hidden");
+            setTimeout(() => digits[0].focus(), 120);
+        }
+
+        function closePinModal() {
+            document.getElementById("aex-pin-modal").classList.add("hidden");
+        }
+
+        // Auto-advance & instant verification on 6th digit
+        document.addEventListener("DOMContentLoaded", () => {
+            const digits = document.querySelectorAll(".aex-pin-digit");
+            digits.forEach((input, idx) => {
+                input.addEventListener("input", (e) => {
+                    if (pinLockedAttempt) return;
+                    const val = e.target.value.replace(/[^0-9]/g, "");
+                    e.target.value = val;
+                    if (val && idx < digits.length - 1) {
+                        digits[idx + 1].focus();
+                    }
+                    const entered = Array.from(digits).map(d => d.value).join("");
+                    if (entered.length === 6) {
+                        verifyAexPin(entered);
+                    }
+                });
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace" && !e.target.value && idx > 0) {
+                        digits[idx - 1].focus();
+                    }
+                });
+            });
+        });
+
+        function verifyAexPin(enteredPin) {
+            const msg = document.getElementById("pin-status-msg");
+            const card = document.getElementById("pin-card-box");
+            const digits = document.querySelectorAll(".aex-pin-digit");
+
+            if (enteredPin === AEX_SECRET_PIN) {
+                msg.textContent = "✅ ACCESS GRANTED! Opening Studio HUD...";
+                msg.className = "text-[11px] text-emerald-600 font-black mt-1 mb-5";
+                digits.forEach(d => d.style.borderColor = "#059669");
+                setTimeout(() => {
+                    closePinModal();
+                    openAdminModal();
+                }, 400);
+            } else {
+                // 1 wrong attempt -> Instant deny & kick back to main website
+                pinLockedAttempt = true;
+                msg.textContent = "❌ WRONG PIN! Returning to website...";
+                msg.className = "text-[11px] text-red-600 font-black mt-1 mb-5";
+                digits.forEach(d => {
+                    d.disabled = true;
+                    d.style.borderColor = "#DC2626";
+                });
+                card.classList.remove("animate-pin-shake");
+                void card.offsetWidth;
+                card.classList.add("animate-pin-shake");
+                setTimeout(() => {
+                    closePinModal();
+                }, 900);
             }
         }
 
@@ -1385,7 +1518,7 @@
 
         // Auto-open Admin HUD if ?admin=1 is in URL
         if (new URLSearchParams(window.location.search).get("admin") === "1") {
-            setTimeout(openAdminModal, 2600);
+            setTimeout(openPinModal, 2600);
         }
     </script>
 </body>
