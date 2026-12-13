@@ -26,7 +26,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         html {
-            scroll-behavior: smooth;
+            scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
         }
         body {
             background-color: var(--bg-paper);
@@ -85,7 +85,7 @@
             width: 45vw;
             height: 45vw;
             background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(14, 165, 233, 0.08) 45%, transparent 70%);
-            filter: blur(50px);
+            opacity: 0.75; transform: translateZ(0);
             pointer-events: none;
             z-index: 0;
             animation: driftOrb 11s ease-in-out infinite alternate;
@@ -97,7 +97,7 @@
             width: 50vw;
             height: 50vw;
             background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(139, 92, 246, 0.1) 45%, transparent 70%);
-            filter: blur(60px);
+            opacity: 0.75; transform: translateZ(0);
             pointer-events: none;
             z-index: 0;
             animation: driftOrb 14s ease-in-out infinite alternate-reverse;
@@ -115,13 +115,14 @@
 
         /* Top-Notch Spring Physics Manga + Neon VFX Card */
         .manga-card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(14px);
+            background: #FFFFFF;
             border: 2.5px solid var(--brand-navy);
-            box-shadow: 5px 5px 0px var(--brand-navy), 0 12px 32px -10px rgba(67, 56, 202, 0.24);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
-                        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), 
-                        border-color 0.3s ease;
+            box-shadow: 5px 5px 0px var(--brand-navy), 0 10px 24px -10px rgba(67, 56, 202, 0.18);
+            transform: translateZ(0);
+            will-change: transform;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.28s ease, 
+                        border-color 0.25s ease;
         }
         .manga-card:hover {
             transform: translate(-4px, -7px) scale(1.01);
@@ -184,30 +185,24 @@
             z-index: 25;
             pointer-events: none;
             user-select: none;
-            filter: contrast(1.05) saturate(1.08)
-                    drop-shadow(0 0 1px rgba(255, 255, 255, 0.95))
-                    drop-shadow(0 12px 18px rgba(15, 13, 46, 0.38))
-                    drop-shadow(0 0 14px rgba(67, 56, 202, 0.28));
+            will-change: transform;
+            filter: drop-shadow(0 10px 14px rgba(15, 13, 46, 0.32));
         }
         .studio-char-warm {
             position: absolute;
             z-index: 25;
             pointer-events: none;
             user-select: none;
-            filter: contrast(1.06) saturate(1.1)
-                    drop-shadow(0 0 1px rgba(255, 255, 255, 0.95))
-                    drop-shadow(0 12px 18px rgba(15, 13, 46, 0.38))
-                    drop-shadow(0 0 16px rgba(245, 158, 11, 0.35));
+            will-change: transform;
+            filter: drop-shadow(0 10px 14px rgba(15, 13, 46, 0.32));
         }
         .studio-char-crimson {
             position: absolute;
             z-index: 25;
             pointer-events: none;
             user-select: none;
-            filter: contrast(1.06) saturate(1.1)
-                    drop-shadow(0 0 1px rgba(255, 255, 255, 0.95))
-                    drop-shadow(0 12px 18px rgba(15, 13, 46, 0.38))
-                    drop-shadow(0 0 16px rgba(220, 38, 38, 0.32));
+            will-change: transform;
+            filter: drop-shadow(0 10px 14px rgba(15, 13, 46, 0.32));
         }
         @keyframes swingSpidey {
             0%, 100% { transform: rotate(-4deg) translateY(0px); }
@@ -318,7 +313,7 @@
     <div id="welcome-overlay" onclick="dismissWelcome()">
         <div class="relative flex flex-col items-center text-center px-6 max-w-md w-full">
             <div class="w-60 h-60 sm:w-72 sm:h-72 bg-gradient-to-tr from-[#4338CA]/30 via-[#0EA5E9]/30 to-purple-400/20 rounded-full blur-2xl absolute top-4 animate-pulse pointer-events-none"></div>
-            <img src="gojo-welcome.png" alt="Gojo Welcome" class="w-48 sm:w-56 h-auto object-contain relative z-10 gojo-entrance">
+            <img decoding="async" src="gojo-welcome.png" alt="Gojo Welcome" class="w-48 sm:w-56 h-auto object-contain relative z-10 gojo-entrance">
             <div class="manga-card bg-white rounded-2xl px-6 py-4 -mt-4 relative z-20 w-full">
                 <span class="font-mono-tech text-[10px] font-extrabold uppercase tracking-widest text-[#4338CA] block mb-1">
                     ⚡ Studio System Initialized
@@ -353,7 +348,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.1.1</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.2.0</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -377,11 +372,11 @@
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-[#0F0D2E] shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex justify-between items-center">
             <a href="#" onclick="switchTab('portfolio')" class="flex items-center gap-2.5 group">
-                <img src="aex-logo.png" alt="AEX Labs Logo" class="h-10 sm:h-12 w-auto object-contain logo-vfx-glow">
+                <img decoding="async" src="aex-logo.png" alt="AEX Labs Logo" class="h-10 sm:h-12 w-auto object-contain logo-vfx-glow">
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.1.1</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.2.0</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -409,7 +404,7 @@
             <div class="manga-card rounded-3xl p-6 sm:p-12 relative">
                 
                 <!-- 1. SPIDER-MAN HANGING UPSIDE DOWN FROM TOP BORDER -->
-                <img src="spiderman.png" alt="Spider-Man Hanging" class="studio-char-crimson right-3 sm:right-10 -top-1 w-24 sm:w-32 md:w-36 h-auto spidey-hang">
+                <img loading="lazy" decoding="async" src="spiderman.png" alt="Spider-Man Hanging" class="studio-char-crimson right-3 sm:right-10 -top-1 w-24 sm:w-32 md:w-36 h-auto spidey-hang">
 
                 <div class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-[#4338CA]/20 via-[#0EA5E9]/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
@@ -438,7 +433,7 @@
                     <div class="md:col-span-5 flex justify-center items-center py-2">
                         <div class="relative flex items-center justify-center max-w-[260px] sm:max-w-[300px] w-full">
                             <div class="absolute inset-0 bg-gradient-to-tr from-[#4338CA]/25 to-[#0EA5E9]/25 rounded-full blur-2xl scale-90 animate-pulse"></div>
-                            <img src="aex-logo.png" alt="AEX Labs Official Emblem" class="relative z-10 w-full h-auto object-contain logo-vfx-glow">
+                            <img decoding="async" src="aex-logo.png" alt="AEX Labs Official Emblem" class="relative z-10 w-full h-auto object-contain logo-vfx-glow">
                         </div>
                     </div>
                 </div>
@@ -448,7 +443,7 @@
         <!-- Stats Strip with KAKASHI HATAKE Standing on Top-Left -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-32 relative">
             <!-- 2. KAKASHI HATAKE READING BOOK ON STATS BORDER -->
-            <img src="kakashi.png" alt="Kakashi Hatake" class="studio-char left-4 sm:left-10 -top-[58px] sm:-top-[76px] w-20 sm:w-28 h-auto char-float">
+            <img loading="lazy" decoding="async" src="kakashi.png" alt="Kakashi Hatake" class="studio-char left-4 sm:left-10 -top-[58px] sm:-top-[76px] w-20 sm:w-28 h-auto char-float">
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div class="manga-card p-5 rounded-2xl pt-8 sm:pt-5">
@@ -473,7 +468,7 @@
         <!-- SECTION 1: VIDEO EDITS (SAGE NARUTO WITH SCROLL ON TOP BORDER) -->
         <section id="video-works" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-32 border-t-4 border-[#0F0D2E] relative">
             <!-- 3. SAGE NARUTO FULL BODY ON BORDER -->
-            <img src="naruto-full.png" alt="Sage Naruto" class="studio-char-warm right-3 sm:right-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float">
+            <img loading="lazy" decoding="async" src="naruto-full.png" alt="Sage Naruto" class="studio-char-warm right-3 sm:right-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float">
 
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                 <div>
@@ -488,16 +483,16 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="manga-card p-2 rounded-2xl">
-                    <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/oQNFEbbxZFU" title="Short 1" allowfullscreen></iframe>
+                    <iframe loading="lazy" class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/oQNFEbbxZFU" title="Short 1" allowfullscreen></iframe>
                 </div>
                 <div class="manga-card p-2 rounded-2xl">
-                    <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/DoHAl4IU-nU" title="Short 2" allowfullscreen></iframe>
+                    <iframe loading="lazy" class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/DoHAl4IU-nU" title="Short 2" allowfullscreen></iframe>
                 </div>
                 <div class="manga-card p-2 rounded-2xl">
-                    <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/UTd4loati7Q" title="Short 3" allowfullscreen></iframe>
+                    <iframe loading="lazy" class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/UTd4loati7Q" title="Short 3" allowfullscreen></iframe>
                 </div>
                 <div class="manga-card p-2 rounded-2xl">
-                    <iframe class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/sWHbu-oTuSg" title="Short 4" allowfullscreen></iframe>
+                    <iframe loading="lazy" class="w-full h-80 rounded-xl bg-slate-100" src="https://www.youtube.com/embed/sWHbu-oTuSg" title="Short 4" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
@@ -505,7 +500,7 @@
         <!-- SECTION 2: PHOTO EDITING (MINATO NAMIKAZE ON TOP-LEFT BORDER) -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-32 border-t-4 border-[#0F0D2E] relative">
             <!-- 4. MINATO NAMIKAZE FULL BODY ON BORDER -->
-            <img src="minato.png" alt="Minato Namikaze" class="studio-char-warm left-3 sm:left-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 0.7s;">
+            <img loading="lazy" decoding="async" src="minato.png" alt="Minato Namikaze" class="studio-char-warm left-3 sm:left-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 0.7s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 02</span></div>
@@ -555,7 +550,7 @@
         <!-- SECTION 3: THUMBNAILS & POSTERS (ITACHI UCHIHA ON TOP-RIGHT BORDER) -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-32 border-t-4 border-[#0F0D2E] relative">
             <!-- 5. ITACHI UCHIHA FULL BODY ON BORDER -->
-            <img src="itachi.png" alt="Itachi Uchiha" class="studio-char-crimson right-3 sm:right-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.2s;">
+            <img loading="lazy" decoding="async" src="itachi.png" alt="Itachi Uchiha" class="studio-char-crimson right-3 sm:right-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.2s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 03</span></div>
@@ -604,7 +599,7 @@
         <!-- SECTION 4: LOGO & MASCOT BRANDING (SHREE HANUMAN JI ON TOP-LEFT BORDER) -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 border-t-4 border-[#0F0D2E] relative">
             <!-- 6. SHREE HANUMAN JI FULL BODY ON BORDER -->
-            <img src="hanuman.png" alt="Shree Hanuman Ji" class="studio-char-warm left-3 sm:left-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.8s;">
+            <img loading="lazy" decoding="async" src="hanuman.png" alt="Shree Hanuman Ji" class="studio-char-warm left-3 sm:left-12 -top-[105px] sm:-top-[135px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 1.8s;">
 
             <div class="mb-8">
                 <div class="slanted-ribbon mb-2"><span class="text-[10px] font-black uppercase tracking-widest">Chapter 04</span></div>
@@ -614,7 +609,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="manga-card p-5 rounded-2xl">
-                    <img src="logo1.png" alt="Gold Mascot Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
+                    <img loading="lazy" decoding="async" src="logo1.png" alt="Gold Mascot Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
                             <h4 class="text-sm font-black text-[#0F0D2E]">Gold Mascot Identity</h4>
@@ -625,7 +620,7 @@
                 </div>
 
                 <div class="manga-card p-5 rounded-2xl">
-                    <img src="logo2.png" alt="Cyber Neon Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
+                    <img loading="lazy" decoding="async" src="logo2.png" alt="Cyber Neon Logo" class="w-full h-64 object-cover rounded-xl bg-slate-100 border-2 border-[#0F0D2E] mb-4">
                     <div class="flex justify-between items-center">
                         <div>
                             <h4 class="text-sm font-black text-[#0F0D2E]">Cyber Neon Mascot</h4>
@@ -656,7 +651,7 @@
             
             <!-- Video Rates Card + 7. CAPTAIN LEVI ON TOP RIGHT -->
             <div class="manga-card p-6 sm:p-8 rounded-3xl relative">
-                <img src="levi.png" alt="Captain Levi" class="studio-char right-2 sm:right-5 -top-[95px] sm:-top-[115px] w-28 sm:w-32 h-auto char-float">
+                <img loading="lazy" decoding="async" src="levi.png" alt="Captain Levi" class="studio-char right-2 sm:right-5 -top-[95px] sm:-top-[115px] w-28 sm:w-32 h-auto char-float">
 
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-11 h-11 rounded-xl bg-[#0F0D2E] text-white flex items-center justify-center font-bold text-lg shadow">
@@ -706,7 +701,7 @@
             <!-- Graphics & Retainer Discounts Card + 8. SASUKE AKATSUKI ON TOP RIGHT -->
             <div class="space-y-6 relative">
                 <div class="manga-card p-6 sm:p-8 rounded-3xl relative">
-                    <img src="sasuke.png" alt="Sasuke Uchiha" class="studio-char-crimson right-2 sm:right-5 -top-[95px] sm:-top-[115px] w-24 sm:w-28 h-auto char-float" style="animation-delay: 0.8s;">
+                    <img loading="lazy" decoding="async" src="sasuke.png" alt="Sasuke Uchiha" class="studio-char-crimson right-2 sm:right-5 -top-[95px] sm:-top-[115px] w-24 sm:w-28 h-auto char-float" style="animation-delay: 0.8s;">
 
                     <div class="flex items-center gap-3 mb-6">
                         <div class="w-11 h-11 rounded-xl bg-[#4338CA] text-white flex items-center justify-center font-bold text-lg shadow">
@@ -795,10 +790,10 @@
         <div id="booking-section" class="manga-card p-6 sm:p-10 rounded-3xl relative">
             
             <!-- 9. KIRITO ON TOP-LEFT OF BOOKING FORM -->
-            <img src="kirito.png" alt="Kirito" class="studio-char left-2 sm:left-8 -top-[95px] sm:-top-[118px] w-20 sm:w-28 h-auto char-float">
+            <img loading="lazy" decoding="async" src="kirito.png" alt="Kirito" class="studio-char left-2 sm:left-8 -top-[95px] sm:-top-[118px] w-20 sm:w-28 h-auto char-float">
 
             <!-- 10. TANJIRO KAMADO ON TOP-RIGHT OF BOOKING FORM -->
-            <img src="tanjiro.png" alt="Tanjiro Kamado" class="studio-char right-2 sm:right-8 -top-[92px] sm:-top-[115px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 0.6s;">
+            <img loading="lazy" decoding="async" src="tanjiro.png" alt="Tanjiro Kamado" class="studio-char right-2 sm:right-8 -top-[92px] sm:-top-[115px] w-24 sm:w-32 h-auto char-float" style="animation-delay: 0.6s;">
 
             <div class="text-center max-w-xl mx-auto mb-8 pt-6 sm:pt-2">
                 <div class="slanted-ribbon mb-2"><span class="text-xs font-black uppercase tracking-widest">Customer Service Desk</span></div>
@@ -906,7 +901,7 @@
                 
                 <!-- Instagram Column + 11. ASUNA YUUKI ON TOP RIGHT -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC] relative">
-                    <img src="asuna.png" alt="Asuna Yuuki" class="studio-char-crimson right-3 -top-[95px] sm:-top-[110px] w-20 sm:w-24 h-auto char-float">
+                    <img loading="lazy" decoding="async" src="asuna.png" alt="Asuna Yuuki" class="studio-char-crimson right-3 -top-[95px] sm:-top-[110px] w-20 sm:w-24 h-auto char-float">
 
                     <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] social-glow-ig">
                         <i class="fa-brands fa-instagram"></i>
@@ -926,7 +921,7 @@
 
                 <!-- YouTube Column + 12. KURAMA NINE-TAILS ON TOP RIGHT -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC] relative">
-                    <img src="kurama.png" alt="Kurama Nine-Tails" class="studio-char-warm right-2 -top-[82px] sm:-top-[96px] w-28 sm:w-32 h-auto char-float" style="animation-delay: 0.5s;">
+                    <img loading="lazy" decoding="async" src="kurama.png" alt="Kurama Nine-Tails" class="studio-char-warm right-2 -top-[82px] sm:-top-[96px] w-28 sm:w-32 h-auto char-float" style="animation-delay: 0.5s;">
 
                     <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] social-glow-yt">
                         <i class="fa-brands fa-youtube"></i>
@@ -946,7 +941,7 @@
 
                 <!-- Email Column + 13. RYOMEN SUKUNA ON TOP RIGHT -->
                 <div class="manga-card p-6 rounded-2xl bg-[#F8FAFC] relative">
-                    <img src="sukuna.png" alt="Ryomen Sukuna" class="studio-char right-3 -top-[95px] sm:-top-[110px] w-20 sm:w-24 h-auto char-float" style="animation-delay: 1s;">
+                    <img loading="lazy" decoding="async" src="sukuna.png" alt="Ryomen Sukuna" class="studio-char right-3 -top-[95px] sm:-top-[110px] w-20 sm:w-24 h-auto char-float" style="animation-delay: 1s;">
 
                     <div class="w-10 h-10 rounded-xl bg-[#4338CA] text-white flex items-center justify-center text-lg mb-4 border-2 border-[#0F0D2E] shadow-[0_0_15px_rgba(67,56,202,0.5)]">
                         <i class="fa-solid fa-envelope"></i>
@@ -967,10 +962,10 @@
 
             <!-- Copyright Divider Line with AKAZA at Left Spot -->
             <div class="border-t-2 border-[#0F0D2E] pt-10 text-center text-xs text-slate-600 relative">
-                <img src="aex-logo.png" alt="AEX Labs" class="h-14 w-auto mx-auto mb-3 logo-vfx-glow">
+                <img decoding="async" src="aex-logo.png" alt="AEX Labs" class="h-14 w-auto mx-auto mb-3 logo-vfx-glow">
                 <div class="inline-block relative">
                     <!-- AKAZA SITTING ABOVE LEFT SIDE OF AEX LABS TEXT -->
-                    <img src="akaza.png" alt="Akaza Sitting" class="studio-char left-1 sm:left-2 bottom-[14px] sm:bottom-[16px] w-24 sm:w-28 h-auto char-sit-breathe">
+                    <img loading="lazy" decoding="async" src="akaza.png" alt="Akaza Sitting" class="studio-char left-1 sm:left-2 bottom-[14px] sm:bottom-[16px] w-24 sm:w-28 h-auto char-sit-breathe">
                     <p class="font-extrabold text-[#0F0D2E] text-sm">AEX Labs © 2026. All Rights Reserved.</p>
                 </div>
                 <p class="mt-1">Founder & Visual Director: <span class="font-black text-[#4338CA]">Ashwani Pandey</span></p>
@@ -979,7 +974,7 @@
                 <div class="mt-4 flex justify-center">
                     <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v4.1.1 • MULTIVERSE EDITION</span>
+                        <span>BUILD v4.2.0 • ULTRA-SMOOTH EDITION</span>
                     </button>
                 </div>
             </div>
