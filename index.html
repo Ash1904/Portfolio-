@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AEX Labs | Motion • VFX • Design</title>
+        <title>AEX Labs • Creative Editing, Motion VFX & Brand Design Studio</title>
+    <link rel="icon" type="image/png" href="aex-logo.png">
+    <link rel="apple-touch-icon" href="aex-logo.png">
+    <meta name="description" content="High-retention video editing, motion graphics, anime VFX, logos, and thumbnails by AEX Labs. Fast turnaround & studio-grade quality.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AEX Labs Studio">
+    <meta property="og:title" content="AEX Labs • Creative Editing, Motion VFX & Design Studio">
+    <meta property="og:description" content="Transform raw clips into viral edits. Check live rates, VFX showcase, and order directly on WhatsApp.">
+    <meta property="og:url" content="https://ash1904.github.io/Portfolio-/">
+    <meta property="og:image" content="https://ash1904.github.io/Portfolio-/aex-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AEX Labs • Creative Editing & Motion VFX Studio">
+    <meta name="twitter:description" content="High-retention edits, thumbnails & brand design. Built for creators.">
+    <meta name="twitter:image" content="https://ash1904.github.io/Portfolio-/aex-logo.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts -->
@@ -280,6 +293,48 @@
         .manga-modal-pop {
             animation: modalPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
+        /* Interactive Before / After VFX Comparison Slider */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-after-layer {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            clip-path: inset(0 0 0 50%);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: #FFFFFF;
+            box-shadow: 0 0 12px rgba(67, 56, 202, 0.9), 0 0 0 2px #0F0D2E;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 20;
+        }
+        .ba-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: #0F0D2E;
+            color: #FFFFFF;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 4px 14px rgba(15, 13, 46, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
     </style>
     <!-- Google Analytics 4 (AEX Labs Live Tracking) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDYF4H2MS2"></script>
@@ -354,7 +409,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.2.1</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v5.0.0</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -382,7 +437,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.2.1</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v5.0.0</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -637,7 +692,132 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+        <!-- ========================================== -->
+        <!-- INTERACTIVE BEFORE / AFTER VFX SLIDER      -->
+        <!-- ========================================== -->
+        <section class="max-w-5xl mx-auto px-4 mt-14 mb-12">
+            <div class="text-center mb-6">
+                <div class="slanted-ribbon mb-2">
+                    <span class="text-[10px] font-black uppercase tracking-widest">Interactive Studio Lab</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#0F0D2E]">RAW FOOTAGE VS. <span class="vfx-gradient-text">AEX VFX GRADE</span></h2>
+                <p class="text-xs text-slate-500 font-semibold mt-1">Drag the slider left or right to compare unedited raw footage with final studio grading & glow</p>
+            </div>
+
+            <div class="manga-card rounded-3xl p-4 sm:p-6">
+                <div id="aex-ba-slider" class="ba-container rounded-2xl border-2 border-[#0F0D2E] h-64 sm:h-80 bg-slate-900 cursor-ew-resize">
+                    <!-- BEFORE LAYER (Flat / Unedited Raw Scene) -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-slate-700 via-slate-600 to-slate-800 flex items-center justify-center p-6">
+                        <img loading="lazy" decoding="async" src="gojo-welcome.png" alt="Raw Unedited Frame" class="h-56 sm:h-72 object-contain opacity-80 grayscale contrast-75 brightness-90" />
+                        <div class="absolute top-3 left-3 bg-slate-900/85 text-slate-200 border border-slate-500 px-3 py-1 rounded-lg font-mono-tech text-[10px] font-bold uppercase tracking-wider">
+                            RAW LOG • NO VFX
+                        </div>
+                        <div class="absolute bottom-3 left-3 text-[10px] font-mono-tech text-slate-300 bg-black/50 px-2.5 py-1 rounded">
+                            Flat Color • 0% Shake • Base Audio
+                        </div>
+                    </div>
+
+                    <!-- AFTER LAYER (AEX Graded + Neon Rim Glow + Impact FX) -->
+                    <div id="ba-after-clip" class="ba-after-layer bg-gradient-to-br from-[#0F0D2E] via-[#312E81] to-[#0284C7] flex items-center justify-center p-6">
+                        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,#38BDF8_0%,transparent_70%)]"></div>
+                        <img loading="lazy" decoding="async" src="gojo-welcome.png" alt="AEX Final VFX Grade" class="h-56 sm:h-72 object-contain contrast-125 saturate-150 drop-shadow-[0_0_22px_rgba(56,189,248,0.95)]" />
+                        <div class="absolute top-3 right-3 bg-[#4338CA] text-white border-2 border-white px-3 py-1 rounded-lg font-mono-tech text-[10px] font-black uppercase tracking-wider shadow-lg">
+                            AEX FINAL • 4K 60FPS
+                        </div>
+                        <div class="absolute bottom-3 right-3 text-[10px] font-mono-tech text-sky-200 bg-[#0F0D2E]/85 border border-sky-400/40 px-2.5 py-1 rounded">
+                            S-Log3 Grade • RSMB • Impact SFX
+                        </div>
+                    </div>
+
+                    <!-- DRAG HANDLE -->
+                    <div id="ba-divider-line" class="ba-handle">
+                        <div class="ba-knob">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VERIFIED CREATOR PROOF & REVIEWS STRIP     -->
+        <!-- ========================================== -->
+        <section class="max-w-5xl mx-auto px-4 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="manga-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                        <span class="font-mono-tech text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-md">VERIFIED CLIENT</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-700 leading-relaxed">"Montage sync aur velocity transitions next-level the. Short upload hote hi retention 85%+ gaya!"</p>
+                    <p class="text-[11px] font-black text-[#0F0D2E] mt-3">— Gaming Creator • YouTube Shorts</p>
+                </div>
+
+                <div class="manga-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                        <span class="font-mono-tech text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-300 px-2 py-0.5 rounded-md">FAST DELIVERY</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-700 leading-relaxed">"Thumbnail aur brand logo ek hi din mein deliver ho gaya. Clean typography aur high CTR design."</p>
+                    <p class="text-[11px] font-black text-[#0F0D2E] mt-3">— Esports Org • Brand Identity</p>
+                </div>
+
+                <div class="manga-card rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-indigo-50/70">
+                    <div>
+                        <span class="font-mono-tech text-[10px] font-black uppercase text-[#4338CA] tracking-wider">Studio Track Record</span>
+                        <h3 class="text-2xl font-black text-[#0F0D2E] mt-1">1.5M+ <span class="text-sm font-extrabold text-slate-600">Organic Views</span></h3>
+                        <p class="text-xs font-semibold text-slate-600 mt-1">270+ edits & designs crafted with high audience retention & crisp sound design.</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] font-mono-tech font-bold text-[#0F0D2E]">
+                        <span>AVG TURNAROUND: 24–48H</span>
+                        <span class="text-emerald-600">● OPEN FOR ORDERS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- LIVE CLIENT ORDER STATUS TRACKER           -->
+        <!-- ========================================== -->
+        <section id="order-tracker-section" class="max-w-3xl mx-auto px-4 mb-14">
+            <div class="manga-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="font-mono-tech text-[10px] font-black uppercase tracking-widest text-[#4338CA]">Live Production Pipeline</span>
+                        <h3 class="text-xl font-black text-[#0F0D2E]">TRACK YOUR <span class="vfx-gradient-text">PROJECT STATUS</span></h3>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="public-track-input" placeholder="Enter Order ID (e.g. AEX-101)" class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl px-3 py-2 text-xs font-mono-tech font-bold text-[#0F0D2E] uppercase w-44 focus:outline-none focus:border-[#4338CA]">
+                        <button onclick="lookupOrderStatus()" class="bg-[#0F0D2E] hover:bg-[#4338CA] text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition">
+                            Track
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Result Box -->
+                <div id="track-result-box" class="bg-slate-50 border-2 border-[#0F0D2E] rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <p class="text-[10px] font-mono-tech font-bold text-slate-500 uppercase">Active Ticket</p>
+                            <p class="text-sm font-black text-[#0F0D2E]" id="track-client-label">DEMO TICKET • AEX-101</p>
+                        </div>
+                        <span id="track-stage-badge" class="px-3 py-1 rounded-lg bg-indigo-100 text-[#4338CA] border border-[#4338CA] font-mono-tech text-[10px] font-black uppercase">
+                            Stage 3/4 • Color & VFX
+                        </span>
+                    </div>
+
+                    <!-- 4-Step Progress Bar -->
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div id="step-1" class="p-2 rounded-xl border-2 border-[#0F0D2E] bg-emerald-500 text-white text-[10px] font-black">1. Brief</div>
+                        <div id="step-2" class="p-2 rounded-xl border-2 border-[#0F0D2E] bg-emerald-500 text-white text-[10px] font-black">2. Cuts</div>
+                        <div id="step-3" class="p-2 rounded-xl border-2 border-[#0F0D2E] bg-[#4338CA] text-white text-[10px] font-black animate-pulse">3. VFX</div>
+                        <div id="step-4" class="p-2 rounded-xl border-2 border-slate-300 bg-white text-slate-400 text-[10px] font-bold">4. Ready</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+</main>
 
     <!-- ========================================== -->
     <!-- TAB 2: PRICING & CUSTOMER SERVICE DESK -->
@@ -980,7 +1160,7 @@
                 <div class="mt-4 flex justify-center">
                     <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v4.2.1 • ULTRA-SMOOTH GLOW EDITION</span>
+                        <span>BUILD v5.0.0 • AEX STUDIO PRO SUITE</span>
                     </button>
                 </div>
             </div>
@@ -1353,6 +1533,29 @@
                 </div>
             </div>
 
+            <!-- Client Order Status Link Generator -->
+            <div class="bg-emerald-50/70 border-2 border-[#0F0D2E] rounded-2xl p-4 mb-4">
+                <label class="block text-[11px] font-black uppercase tracking-wider text-[#0F0D2E] mb-2">
+                    <i class="fa-solid fa-box-open mr-1 text-emerald-700"></i>Client Order Status Link
+                </label>
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                    <input type="text" id="admin-client-name" oninput="updateClientTrackLink()" placeholder="Client Name (e.g. Rohan)" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E]">
+                    <input type="text" id="admin-order-id" oninput="updateClientTrackLink()" value="AEX-102" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-mono-tech font-bold text-[#0F0D2E] uppercase">
+                </div>
+                <select id="admin-order-stage" onchange="updateClientTrackLink()" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-2">
+                    <option value="1">Stage 1: Brief & Raw Files Received</option>
+                    <option value="2">Stage 2: Timeline Cuts & Syncing</option>
+                    <option value="3" selected>Stage 3: VFX, Glow & Color Grading</option>
+                    <option value="4">Stage 4: Final Render Ready for Delivery!</option>
+                </select>
+                <div class="flex items-center gap-2 bg-white border-2 border-[#0F0D2E] rounded-xl p-2">
+                    <input type="text" id="generated-track-url" readonly class="w-full text-[10px] font-mono-tech font-bold text-slate-700 bg-transparent focus:outline-none">
+                    <button onclick="copyClientTrackUrl()" id="copy-track-btn" class="bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase shrink-0 hover:bg-emerald-800 transition">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
             <!-- Open Live Google Analytics Dashboard -->
             <a href="https://analytics.google.com/" target="_blank" class="w-full bg-[#0F0D2E] hover:bg-[#4338CA] text-white font-black py-3.5 rounded-xl text-xs uppercase tracking-wider border-2 border-[#0F0D2E] shadow-[4px_4px_0px_#4338CA] transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-chart-line text-sky-300"></i> Open Live Analytics Dashboard
@@ -1521,6 +1724,110 @@
         if (new URLSearchParams(window.location.search).get("admin") === "1") {
             setTimeout(openPinModal, 2600);
         }
+    </script>
+    <script>
+        // Interactive Before/After VFX Slider Controller
+        (function initBeforeAfterSlider() {
+            const container = document.getElementById("aex-ba-slider");
+            const afterClip = document.getElementById("ba-after-clip");
+            const divider = document.getElementById("ba-divider-line");
+            if (!container || !afterClip || !divider) return;
+
+            let isDragging = false;
+
+            function setSliderPosition(clientX) {
+                const rect = container.getBoundingClientRect();
+                let pct = ((clientX - rect.left) / rect.width) * 100;
+                pct = Math.max(5, Math.min(95, pct));
+                afterClip.style.clipPath = `inset(0 0 0 ${pct}%)`;
+                divider.style.left = `${pct}%`;
+            }
+
+            container.addEventListener("pointerdown", (e) => {
+                isDragging = true;
+                setSliderPosition(e.clientX);
+            });
+            window.addEventListener("pointermove", (e) => {
+                if (!isDragging) return;
+                setSliderPosition(e.clientX);
+            });
+            window.addEventListener("pointerup", () => {
+                isDragging = false;
+            });
+        })();
+
+        // Client Order Status Tracker Logic
+        function renderOrderStage(orderId, clientName, stageNum) {
+            const label = document.getElementById("track-client-label");
+            const badge = document.getElementById("track-stage-badge");
+            const stageNames = {
+                1: "Stage 1/4 • Brief Received",
+                2: "Stage 2/4 • Cuts & Syncing",
+                3: "Stage 3/4 • Color & VFX",
+                4: "Stage 4/4 • Ready for Delivery!"
+            };
+            const cleanId = (orderId || "AEX-101").toUpperCase();
+            const prefix = clientName ? `${clientName.toUpperCase()} • ` : "";
+            label.textContent = `${prefix}${cleanId}`;
+            badge.textContent = stageNames[stageNum] || stageNames[3];
+
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                if (i < stageNum) {
+                    stepEl.className = "p-2 rounded-xl border-2 border-[#0F0D2E] bg-emerald-500 text-white text-[10px] font-black";
+                } else if (i === stageNum) {
+                    stepEl.className = stageNum === 4
+                        ? "p-2 rounded-xl border-2 border-[#0F0D2E] bg-emerald-600 text-white text-[10px] font-black"
+                        : "p-2 rounded-xl border-2 border-[#0F0D2E] bg-[#4338CA] text-white text-[10px] font-black animate-pulse";
+                } else {
+                    stepEl.className = "p-2 rounded-xl border-2 border-slate-300 bg-white text-slate-400 text-[10px] font-bold";
+                }
+            }
+        }
+
+        function lookupOrderStatus() {
+            const val = document.getElementById("public-track-input").value.trim().toUpperCase();
+            if (!val) return;
+            renderOrderStage(val, "CLIENT ORDER", 3);
+            if (typeof trackAexEvent === "function") {
+                trackAexEvent("order_status_checked", { order_id: val });
+            }
+        }
+
+        function updateClientTrackLink() {
+            const name = encodeURIComponent(document.getElementById("admin-client-name").value.trim() || "Client");
+            const oid = encodeURIComponent(document.getElementById("admin-order-id").value.trim().toUpperCase() || "AEX-102");
+            const stg = document.getElementById("admin-order-stage").value;
+            document.getElementById("generated-track-url").value = `https://ash1904.github.io/Portfolio-/?track=${oid}&client=${name}&stage=${stg}#order-tracker-section`;
+        }
+
+        function copyClientTrackUrl() {
+            const inp = document.getElementById("generated-track-url");
+            inp.select();
+            navigator.clipboard.writeText(inp.value);
+            const btn = document.getElementById("copy-track-btn");
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = "Copy", 1500);
+        }
+
+        // Auto-load client tracking parameters from URL if present
+        (function initUrlOrderTracker() {
+            const params = new URLSearchParams(window.location.search);
+            const trackId = params.get("track");
+            if (trackId) {
+                const client = params.get("client") || "VIP CLIENT";
+                const stage = parseInt(params.get("stage") || "3", 10);
+                document.getElementById("public-track-input").value = trackId.toUpperCase();
+                renderOrderStage(trackId, client, Math.max(1, Math.min(4, stage)));
+            }
+            const origOpenAdmin = window.openAdminModal;
+            if (typeof origOpenAdmin === "function") {
+                window.openAdminModal = function() {
+                    origOpenAdmin();
+                    updateClientTrackLink();
+                };
+            }
+        })();
     </script>
 </body>
 </html>
