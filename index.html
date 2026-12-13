@@ -265,6 +265,35 @@
             transform: scale(1.2) rotate(-6deg);
         }
     </style>
+    <!-- Google Analytics 4 (AEX Labs Live Tracking) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDYF4H2MS2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+
+      // Check if Admin Self-Exclude is active
+      const isExcludedAdmin = localStorage.getItem("aex_exclude_self") === "true";
+      const urlParams = new URLSearchParams(window.location.search);
+      const refSource = urlParams.get("ref") || "direct";
+
+      if (!isExcludedAdmin) {
+        gtag("config", "G-CDYF4H2MS2", {
+          campaign_source: refSource,
+          custom_map: { dimension1: "referral_tag" }
+        });
+        gtag("event", "studio_visit", {
+          referral_tag: refSource,
+          device_width: window.innerWidth
+        });
+      }
+
+      function trackAexEvent(eventName, params = {}) {
+        if (!isExcludedAdmin && typeof gtag === "function") {
+          gtag("event", eventName, { ...params, referral_tag: refSource });
+        }
+      }
+    </script>
 </head>
 <body class="bg-[#F8FAFC] text-[#0F0D2E] bg-editorial-grid selection:bg-[#4338CA] selection:text-white relative">
 
@@ -309,7 +338,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.0.2</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v4.1.0</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -337,7 +366,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.0.2</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v4.1.0</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -933,9 +962,9 @@
 
                 <!-- Clean Inline Version Badge -->
                 <div class="mt-4 flex justify-center">
-                    <button onclick="toggleVersionModal()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
+                    <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v4.0.2 • MULTIVERSE EDITION</span>
+                        <span>BUILD v4.1.0 • MULTIVERSE EDITION</span>
                     </button>
                 </div>
             </div>
@@ -995,6 +1024,7 @@
         }
 
         function switchTab(tab) {
+            trackAexEvent("switch_tab", { tab_name: tab });
             const portfolioView = document.getElementById('portfolio-view');
             const servicesView = document.getElementById('services-view');
             const portfolioBtn = document.getElementById('tab-portfolio-btn');
@@ -1215,10 +1245,148 @@
                 `*Notes / References:* ${encodeURIComponent(notes)}%0A%0A` +
                 `_Sent via AEX Labs Web Order Desk_`;
 
+            trackAexEvent("whatsapp_order_submit", { service_type: service, estimated_total: estTotal });
             window.open(`https://wa.me/919265511342?text=${message}`, '_blank');
         }
 
         updateFormDynamicFields();
+    </script>
+    <!-- ========================================== -->
+    <!-- SECRET AEX ADMIN HUD (5x TAP ON VERSION)   -->
+    <!-- ========================================== -->
+    <div id="aex-admin-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="manga-card bg-white rounded-3xl max-w-md w-full p-6 relative border-4 border-[#0F0D2E]">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#0F0D2E] hover:text-white flex items-center justify-center font-black transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2 mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="font-mono-tech text-[10px] font-extrabold text-[#4338CA] uppercase tracking-widest">Founder Access Only</span>
+            </div>
+            <h3 class="text-2xl font-black text-[#0F0D2E]">AEX ADMIN <span class="vfx-gradient-text">HUD</span></h3>
+            <p class="text-xs text-slate-500 font-semibold mb-4">Measurement ID: <span class="font-mono-tech text-[#0F0D2E]">G-CDYF4H2MS2</span></p>
+
+            <!-- Self Exclude Toggle -->
+            <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-2xl p-3.5 mb-4 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-black text-[#0F0D2E]">Ignore My Own Visits</p>
+                    <p class="text-[10px] text-slate-500 font-semibold" id="self-exclude-status">Currently tracking this device</p>
+                </div>
+                <button onclick="toggleSelfExclude()" id="self-exclude-btn" class="px-3.5 py-2 rounded-xl text-[11px] font-black uppercase border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] transition">
+                    OFF
+                </button>
+            </div>
+
+            <!-- Custom Share Link Generator -->
+            <div class="bg-indigo-50/70 border-2 border-[#0F0D2E] rounded-2xl p-4 mb-4">
+                <label class="block text-[11px] font-black uppercase tracking-wider text-[#0F0D2E] mb-2">
+                    <i class="fa-solid fa-link mr-1 text-[#4338CA]"></i>Generate Tracked Share Link
+                </label>
+                <div class="flex gap-2 mb-2.5">
+                    <select id="ref-preset" onchange="updateGeneratedLink()" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-3 py-2 text-xs font-bold text-[#0F0D2E] flex-1">
+                        <option value="instagram">Instagram Bio / Story</option>
+                        <option value="youtube">YouTube Description</option>
+                        <option value="whatsapp">WhatsApp Direct Share</option>
+                        <option value="discord">Discord / Gaming Server</option>
+                        <option value="custom">Custom Client Tag...</option>
+                    </select>
+                </div>
+                <input type="text" id="custom-ref-input" oninput="updateGeneratedLink()" placeholder="Enter tag (e.g. client_rohan)" class="hidden w-full bg-white border-2 border-[#4338CA] rounded-xl px-3 py-2 text-xs font-semibold text-[#0F0D2E] mb-2.5">
+                
+                <div class="flex items-center gap-2 bg-white border-2 border-[#0F0D2E] rounded-xl p-2">
+                    <input type="text" id="generated-share-url" readonly class="w-full text-[11px] font-mono-tech font-bold text-slate-700 bg-transparent focus:outline-none">
+                    <button onclick="copyShareUrl()" id="copy-ref-btn" class="bg-[#0F0D2E] text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase shrink-0 hover:bg-[#4338CA] transition">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Open Live Google Analytics Dashboard -->
+            <a href="https://analytics.google.com/" target="_blank" class="w-full bg-[#0F0D2E] hover:bg-[#4338CA] text-white font-black py-3.5 rounded-xl text-xs uppercase tracking-wider border-2 border-[#0F0D2E] shadow-[4px_4px_0px_#4338CA] transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-chart-line text-sky-300"></i> Open Live Analytics Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Secret 5-Tap Unlock on Version Badge
+        let versionTapCount = 0;
+        let versionTapTimer = null;
+
+        function handleVersionBadgeClick() {
+            versionTapCount++;
+            clearTimeout(versionTapTimer);
+            if (versionTapCount >= 5) {
+                versionTapCount = 0;
+                openAdminModal();
+            } else {
+                versionTapTimer = setTimeout(() => {
+                    if (versionTapCount > 0 && versionTapCount < 5) {
+                        toggleVersionModal();
+                    }
+                    versionTapCount = 0;
+                }, 450);
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById("aex-admin-modal").classList.remove("hidden");
+            syncSelfExcludeUI();
+            updateGeneratedLink();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("aex-admin-modal").classList.add("hidden");
+        }
+
+        function syncSelfExcludeUI() {
+            const excluded = localStorage.getItem("aex_exclude_self") === "true";
+            const btn = document.getElementById("self-exclude-btn");
+            const status = document.getElementById("self-exclude-status");
+            if (excluded) {
+                btn.textContent = "ACTIVE";
+                btn.className = "px-3.5 py-2 rounded-xl text-[11px] font-black uppercase border-2 border-[#0F0D2E] bg-emerald-600 text-white transition";
+                status.textContent = "Your visits are hidden from analytics";
+            } else {
+                btn.textContent = "OFF";
+                btn.className = "px-3.5 py-2 rounded-xl text-[11px] font-black uppercase border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] transition";
+                status.textContent = "Currently tracking this device";
+            }
+        }
+
+        function toggleSelfExclude() {
+            const current = localStorage.getItem("aex_exclude_self") === "true";
+            localStorage.setItem("aex_exclude_self", (!current).toString());
+            syncSelfExcludeUI();
+        }
+
+        function updateGeneratedLink() {
+            const preset = document.getElementById("ref-preset").value;
+            const customInput = document.getElementById("custom-ref-input");
+            let tag = preset;
+            if (preset === "custom") {
+                customInput.classList.remove("hidden");
+                tag = customInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, "_") || "custom";
+            } else {
+                customInput.classList.add("hidden");
+            }
+            document.getElementById("generated-share-url").value = "https://ash1904.github.io/Portfolio-/?ref=" + tag;
+        }
+
+        function copyShareUrl() {
+            const input = document.getElementById("generated-share-url");
+            input.select();
+            navigator.clipboard.writeText(input.value);
+            const btn = document.getElementById("copy-ref-btn");
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = "Copy", 1500);
+        }
+
+        // Auto-open Admin HUD if ?admin=1 is in URL
+        if (new URLSearchParams(window.location.search).get("admin") === "1") {
+            setTimeout(openAdminModal, 2600);
+        }
     </script>
 </body>
 </html>
