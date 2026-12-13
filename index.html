@@ -1541,6 +1541,7 @@
                     </label>
                     <span id="db-sync-badge" class="text-[9px] font-mono-tech font-black text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-300">AUTH LOCKED</span>
                 </div>
+                <input type="email" id="admin-fb-email" value="aexlabs.business@gmail.com" onchange="localStorage.setItem('aex_fb_email', this.value)" placeholder="Firebase Admin Email" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-1.5">
                 <input type="password" id="admin-fb-pass" onchange="localStorage.setItem('aex_fb_pass', this.value)" placeholder="Firebase Admin Password (Saved Locally)" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-2">
                 <div class="grid grid-cols-2 gap-2 mb-2">
                     <input type="text" id="admin-client-name" placeholder="Client Name (e.g. Rohan)" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E]">
@@ -1772,22 +1773,35 @@
         let activeAutoRefreshTimer = null;
         let cachedAdminToken = null;
 
+        let lastAuthError = "";
         async function getFirebaseAdminToken() {
             if (cachedAdminToken) return cachedAdminToken;
+            const emailInput = document.getElementById("admin-fb-email");
             const passInput = document.getElementById("admin-fb-pass");
-            const pass = (passInput && passInput.value) || localStorage.getItem("aex_fb_pass") || "";
-            if (!pass) return null;
+            const email = ((emailInput && emailInput.value) || localStorage.getItem("aex_fb_email") || AEX_ADMIN_EMAIL).trim();
+            const pass = ((passInput && passInput.value) || localStorage.getItem("aex_fb_pass") || "").trim();
+            if (!pass) {
+                lastAuthError = "Enter Password First";
+                return null;
+            }
 
-            const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${AEX_FIREBASE_API_KEY}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: AEX_ADMIN_EMAIL, password: pass, returnSecureToken: true })
-            });
-            const data = await res.json();
-            if (data && data.idToken) {
-                cachedAdminToken = data.idToken;
-                localStorage.setItem("aex_fb_pass", pass);
-                return data.idToken;
+            try {
+                const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${AEX_FIREBASE_API_KEY}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email, password: pass, returnSecureToken: true })
+                });
+                const data = await res.json();
+                if (data && data.idToken) {
+                    cachedAdminToken = data.idToken;
+                    localStorage.setItem("aex_fb_email", email);
+                    localStorage.setItem("aex_fb_pass", pass);
+                    lastAuthError = "";
+                    return data.idToken;
+                }
+                lastAuthError = (data && data.error && data.error.message) ? data.error.message : "Invalid Password";
+            } catch (err) {
+                lastAuthError = "Network Error";
             }
             return null;
         }
@@ -1863,7 +1877,7 @@
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Authenticating...`;
             const token = await getFirebaseAdminToken();
             if (!token) {
-                btn.innerHTML = `<i class="fa-solid fa-lock mr-1"></i> Enter Valid Admin Password!`;
+                btn.innerHTML = `<i class="fa-solid fa-lock mr-1"></i> ${lastAuthError || "Auth Failed"}`;
                 setTimeout(() => {
                     btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up mr-1"></i> Update Live Status Now`;
                 }, 2200);
