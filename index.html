@@ -409,7 +409,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v5.0.0</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v5.1.0</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -437,7 +437,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v5.0.0</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v5.1.0</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -1160,7 +1160,7 @@
                 <div class="mt-4 flex justify-center">
                     <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v5.0.0 • AEX STUDIO PRO SUITE</span>
+                        <span>BUILD v5.1.0 • REALTIME CLOUD EDITION</span>
                     </button>
                 </div>
             </div>
@@ -1533,27 +1533,35 @@
                 </div>
             </div>
 
-            <!-- Client Order Status Link Generator -->
+            <!-- Live Cloud Order Status Manager -->
             <div class="bg-emerald-50/70 border-2 border-[#0F0D2E] rounded-2xl p-4 mb-4">
-                <label class="block text-[11px] font-black uppercase tracking-wider text-[#0F0D2E] mb-2">
-                    <i class="fa-solid fa-box-open mr-1 text-emerald-700"></i>Client Order Status Link
-                </label>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-[11px] font-black uppercase tracking-wider text-[#0F0D2E]">
+                        <i class="fa-solid fa-satellite-dish mr-1 text-emerald-700"></i>Live Cloud Order Manager
+                    </label>
+                    <span id="db-sync-badge" class="text-[9px] font-mono-tech font-black text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-300">REALTIME DB</span>
+                </div>
                 <div class="grid grid-cols-2 gap-2 mb-2">
-                    <input type="text" id="admin-client-name" oninput="updateClientTrackLink()" placeholder="Client Name (e.g. Rohan)" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E]">
+                    <input type="text" id="admin-client-name" placeholder="Client Name (e.g. Rohan)" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E]">
                     <input type="text" id="admin-order-id" oninput="updateClientTrackLink()" value="AEX-102" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-mono-tech font-bold text-[#0F0D2E] uppercase">
                 </div>
-                <select id="admin-order-stage" onchange="updateClientTrackLink()" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-2">
+                <select id="admin-order-stage" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-2">
                     <option value="1">Stage 1: Brief & Raw Files Received</option>
                     <option value="2">Stage 2: Timeline Cuts & Syncing</option>
                     <option value="3" selected>Stage 3: VFX, Glow & Color Grading</option>
                     <option value="4">Stage 4: Final Render Ready for Delivery!</option>
                 </select>
-                <div class="flex items-center gap-2 bg-white border-2 border-[#0F0D2E] rounded-xl p-2">
+                <button onclick="saveLiveOrderToCloud()" id="save-cloud-order-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 rounded-xl text-[11px] uppercase tracking-wider border-2 border-[#0F0D2E] mb-2.5 transition">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Update Live Status Now
+                </button>
+                <div class="flex items-center gap-2 bg-white border-2 border-[#0F0D2E] rounded-xl p-2 mb-2">
                     <input type="text" id="generated-track-url" readonly class="w-full text-[10px] font-mono-tech font-bold text-slate-700 bg-transparent focus:outline-none">
-                    <button onclick="copyClientTrackUrl()" id="copy-track-btn" class="bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase shrink-0 hover:bg-emerald-800 transition">
-                        Copy
+                    <button onclick="copyClientTrackUrl()" id="copy-track-btn" class="bg-[#0F0D2E] text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase shrink-0 hover:bg-[#4338CA] transition">
+                        Copy Link
                     </button>
                 </div>
+                <!-- Active Orders Quick List -->
+                <div id="admin-live-orders-list" class="max-h-24 overflow-y-auto space-y-1 text-[10px] font-mono-tech"></div>
             </div>
 
             <!-- Open Live Google Analytics Dashboard -->
@@ -1756,8 +1764,11 @@
             });
         })();
 
-        // Client Order Status Tracker Logic
-        function renderOrderStage(orderId, clientName, stageNum) {
+        // Live Firebase Realtime Database Tracker Controller
+        const AEX_FIREBASE_DB = "https://aex-labs-tracker-default-rtdb.firebaseio.com";
+        let activeAutoRefreshTimer = null;
+
+        function renderOrderStage(orderId, clientName, stageNum, updatedTime = "") {
             const label = document.getElementById("track-client-label");
             const badge = document.getElementById("track-stage-badge");
             const stageNames = {
@@ -1768,8 +1779,8 @@
             };
             const cleanId = (orderId || "AEX-101").toUpperCase();
             const prefix = clientName ? `${clientName.toUpperCase()} • ` : "";
-            label.textContent = `${prefix}${cleanId}`;
-            badge.textContent = stageNames[stageNum] || stageNames[3];
+            label.textContent = `${prefix}${cleanId}${updatedTime ? " (" + updatedTime + ")" : ""}`;
+            badge.textContent = stageNames[stageNum] || stageNames[1];
 
             for (let i = 1; i <= 4; i++) {
                 const stepEl = document.getElementById(`step-${i}`);
@@ -1785,20 +1796,98 @@
             }
         }
 
+        async function fetchLiveOrderFromCloud(orderId, silent = false) {
+            const cleanId = (orderId || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+            if (!cleanId) return;
+            const badge = document.getElementById("db-sync-badge");
+            if (!silent) {
+                document.getElementById("track-stage-badge").textContent = "Syncing Live...";
+            }
+            try {
+                const res = await fetch(`${AEX_FIREBASE_DB}/orders/${cleanId}.json`);
+                const data = await res.json();
+                if (data && data.stage) {
+                    renderOrderStage(cleanId, data.client || "CLIENT ORDER", parseInt(data.stage, 10), data.updated || "");
+                } else if (!silent) {
+                    document.getElementById("track-client-label").textContent = `ORDER NOT FOUND • ${cleanId}`;
+                    document.getElementById("track-stage-badge").textContent = "Check Order ID";
+                }
+            } catch (err) {
+                if (!silent) {
+                    document.getElementById("track-stage-badge").textContent = "Offline • Retry";
+                }
+            }
+        }
+
         function lookupOrderStatus() {
             const val = document.getElementById("public-track-input").value.trim().toUpperCase();
             if (!val) return;
-            renderOrderStage(val, "CLIENT ORDER", 3);
+            fetchLiveOrderFromCloud(val, false);
+            clearInterval(activeAutoRefreshTimer);
+            activeAutoRefreshTimer = setInterval(() => fetchLiveOrderFromCloud(val, true), 15000);
             if (typeof trackAexEvent === "function") {
                 trackAexEvent("order_status_checked", { order_id: val });
             }
         }
 
+        async function saveLiveOrderToCloud() {
+            const oid = document.getElementById("admin-order-id").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "AEX-102";
+            const client = document.getElementById("admin-client-name").value.trim() || "VIP Client";
+            const stage = parseInt(document.getElementById("admin-order-stage").value, 10);
+            const btn = document.getElementById("save-cloud-order-btn");
+
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Updating Cloud...`;
+            const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+            try {
+                await fetch(`${AEX_FIREBASE_DB}/orders/${oid}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ client, stage, updated: nowStr })
+                });
+                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> LIVE UPDATED (${oid})!`;
+                updateClientTrackLink();
+                loadAllAdminOrders();
+                // Also update tracker preview on current screen if matching
+                document.getElementById("public-track-input").value = oid;
+                renderOrderStage(oid, client, stage, nowStr);
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up mr-1"></i> Update Live Status Now`;
+                }, 2000);
+            } catch (e) {
+                btn.textContent = "Error! Check Firebase Rules";
+            }
+        }
+
+        async function loadAllAdminOrders() {
+            const listEl = document.getElementById("admin-live-orders-list");
+            if (!listEl) return;
+            try {
+                const res = await fetch(`${AEX_FIREBASE_DB}/orders.json`);
+                const orders = await res.json();
+                if (!orders) {
+                    listEl.innerHTML = `<p class="text-slate-400 text-center py-1">No live orders saved yet</p>`;
+                    return;
+                }
+                listEl.innerHTML = Object.entries(orders).map(([id, info]) => `
+                    <div onclick="prefillAdminOrder('${id}', '${(info.client || "").replace(/'/g, "")}', ${info.stage || 1})" class="cursor-pointer bg-white hover:bg-indigo-50 border border-slate-300 rounded-lg px-2 py-1 flex items-center justify-between">
+                        <span class="font-bold text-[#0F0D2E]">${id} • ${info.client || "Client"}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black">Stage ${info.stage}/4</span>
+                    </div>
+                `).join("");
+            } catch (e) {}
+        }
+
+        function prefillAdminOrder(id, client, stage) {
+            document.getElementById("admin-order-id").value = id;
+            document.getElementById("admin-client-name").value = client;
+            document.getElementById("admin-order-stage").value = stage;
+            updateClientTrackLink();
+        }
+
         function updateClientTrackLink() {
-            const name = encodeURIComponent(document.getElementById("admin-client-name").value.trim() || "Client");
             const oid = encodeURIComponent(document.getElementById("admin-order-id").value.trim().toUpperCase() || "AEX-102");
-            const stg = document.getElementById("admin-order-stage").value;
-            document.getElementById("generated-track-url").value = `https://ash1904.github.io/Portfolio-/?track=${oid}&client=${name}&stage=${stg}#order-tracker-section`;
+            document.getElementById("generated-track-url").value = `https://ash1904.github.io/Portfolio-/?track=${oid}#order-tracker-section`;
         }
 
         function copyClientTrackUrl() {
@@ -1807,24 +1896,25 @@
             navigator.clipboard.writeText(inp.value);
             const btn = document.getElementById("copy-track-btn");
             btn.textContent = "Copied!";
-            setTimeout(() => btn.textContent = "Copy", 1500);
+            setTimeout(() => btn.textContent = "Copy Link", 1500);
         }
 
-        // Auto-load client tracking parameters from URL if present
+        // Auto-load live order from URL parameter (?track=AEX-102) and auto-refresh every 15s
         (function initUrlOrderTracker() {
             const params = new URLSearchParams(window.location.search);
             const trackId = params.get("track");
             if (trackId) {
-                const client = params.get("client") || "VIP CLIENT";
-                const stage = parseInt(params.get("stage") || "3", 10);
-                document.getElementById("public-track-input").value = trackId.toUpperCase();
-                renderOrderStage(trackId, client, Math.max(1, Math.min(4, stage)));
+                const cleanId = trackId.toUpperCase();
+                document.getElementById("public-track-input").value = cleanId;
+                fetchLiveOrderFromCloud(cleanId, false);
+                activeAutoRefreshTimer = setInterval(() => fetchLiveOrderFromCloud(cleanId, true), 15000);
             }
             const origOpenAdmin = window.openAdminModal;
             if (typeof origOpenAdmin === "function") {
                 window.openAdminModal = function() {
                     origOpenAdmin();
                     updateClientTrackLink();
+                    loadAllAdminOrders();
                 };
             }
         })();
