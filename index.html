@@ -409,7 +409,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span class="font-mono-tech text-xs font-extrabold text-[#4338CA] uppercase">System Build Info</span>
             </div>
-            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v5.2.0</h4>
+            <h4 class="text-xl font-black text-[#0F0D2E] mb-1">AEX LABS v5.3.0</h4>
             <p class="text-xs text-slate-500 font-semibold mb-4">15-Character Multiverse Edition • Server Online</p>
             
             <div class="bg-slate-50 border-2 border-[#0F0D2E] rounded-xl p-3.5 space-y-2 text-xs font-semibold text-slate-700 mb-4">
@@ -437,7 +437,7 @@
                 <div class="hidden sm:block border-l-2 border-slate-200 pl-3">
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-black tracking-tight uppercase text-[#0F0D2E] leading-none">AEX <span class="text-[#4338CA]">LABS</span></h1>
-                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v5.2.0</span>
+                        <span class="font-mono-tech text-[9px] font-extrabold bg-indigo-50 border border-[#0F0D2E] px-1.5 py-0.5 rounded text-[#4338CA]">v5.3.0</span>
                     </div>
                     <p class="text-[9px] text-slate-500 uppercase tracking-widest font-extrabold mt-0.5">Motion • VFX • Design</p>
                 </div>
@@ -1160,7 +1160,7 @@
                 <div class="mt-4 flex justify-center">
                     <button onclick="handleVersionBadgeClick()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-[#0F0D2E] text-[#0F0D2E] hover:text-white border-2 border-[#0F0D2E] rounded-full px-3.5 py-1 font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#4338CA] transition-all duration-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span>BUILD v5.2.0 • AUTH-HARDENED CLOUD EDITION</span>
+                        <span>BUILD v5.3.0 • TACTILE STUDIO HUD EDITION</span>
                     </button>
                 </div>
             </div>
@@ -1547,12 +1547,25 @@
                     <input type="text" id="admin-client-name" placeholder="Client Name (e.g. Rohan)" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E]">
                     <input type="text" id="admin-order-id" oninput="updateClientTrackLink()" value="AEX-102" class="bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-mono-tech font-bold text-[#0F0D2E] uppercase">
                 </div>
-                <select id="admin-order-stage" class="w-full bg-white border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F0D2E] mb-2">
-                    <option value="1">Stage 1: Brief & Raw Files Received</option>
-                    <option value="2">Stage 2: Timeline Cuts & Syncing</option>
-                    <option value="3" selected>Stage 3: VFX, Glow & Color Grading</option>
-                    <option value="4">Stage 4: Final Render Ready for Delivery!</option>
-                </select>
+                <input type="hidden" id="admin-order-stage" value="1">
+                <div id="admin-stage-pills" class="grid grid-cols-2 gap-1.5 mb-2.5">
+                    <button type="button" onclick="setAdminStagePill(1)" data-stage="1" class="stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-[#0F0D2E] text-white transition-all shadow-[2px_2px_0px_#4F46E5]">
+                        <div class="text-[9px] font-mono-tech font-black text-emerald-300">STAGE 01</div>
+                        <div class="text-[11px] font-extrabold leading-tight">Brief & Files</div>
+                    </button>
+                    <button type="button" onclick="setAdminStagePill(2)" data-stage="2" class="stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] hover:bg-indigo-50 transition-all">
+                        <div class="text-[9px] font-mono-tech font-black text-indigo-600">STAGE 02</div>
+                        <div class="text-[11px] font-extrabold leading-tight">Timeline Cuts</div>
+                    </button>
+                    <button type="button" onclick="setAdminStagePill(3)" data-stage="3" class="stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] hover:bg-indigo-50 transition-all">
+                        <div class="text-[9px] font-mono-tech font-black text-indigo-600">STAGE 03</div>
+                        <div class="text-[11px] font-extrabold leading-tight">VFX & Grading</div>
+                    </button>
+                    <button type="button" onclick="setAdminStagePill(4)" data-stage="4" class="stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] hover:bg-emerald-50 transition-all">
+                        <div class="text-[9px] font-mono-tech font-black text-emerald-700">STAGE 04</div>
+                        <div class="text-[11px] font-extrabold leading-tight">Final Ready!</div>
+                    </button>
+                </div>
                 <button onclick="saveLiveOrderToCloud()" id="save-cloud-order-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 rounded-xl text-[11px] uppercase tracking-wider border-2 border-[#0F0D2E] mb-2.5 transition">
                     <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Update Live Status Now
                 </button>
@@ -1925,20 +1938,65 @@
                     listEl.innerHTML = `<p class="text-slate-400 text-center py-1">No live orders saved yet</p>`;
                     return;
                 }
-                listEl.innerHTML = Object.entries(orders).map(([id, info]) => `
-                    <div onclick="prefillAdminOrder('${id}', '${(info.client || "").replace(/'/g, "")}', ${info.stage || 1})" class="cursor-pointer bg-white hover:bg-indigo-50 border border-slate-300 rounded-lg px-2 py-1 flex items-center justify-between">
-                        <span class="font-bold text-[#0F0D2E]">${id} • ${info.client || "Client"}</span>
-                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black">Stage ${info.stage}/4</span>
-                    </div>
-                `).join("");
+                listEl.innerHTML = Object.entries(orders).map(([id, info]) => {
+                    const safeClient = (info.client || "Client").replace(/'/g, "");
+                    const st = info.stage || 1;
+                    return `
+                    <div onclick="prefillAdminOrder('${id}', '${safeClient}', ${st})" class="cursor-pointer bg-white hover:bg-indigo-50 border-2 border-[#0F0D2E] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1.5 transition-all">
+                        <div class="min-w-0">
+                            <div class="font-black text-[11px] text-[#0F0D2E] truncate">${id} • ${safeClient}</div>
+                            <div class="text-[9px] font-mono-tech text-slate-500">Updated: ${info.updated || "Live"}</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <span class="px-1.5 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800 font-black text-[10px]">S${st}/4</span>
+                            <button type="button" onclick="shareOrderWhatsApp('${id}', '${safeClient}', ${st}, event)" title="Send Update on WhatsApp" class="w-6 h-6 rounded-lg bg-[#25D366] text-white flex items-center justify-center text-[11px]"><i class="fa-brands fa-whatsapp"></i></button>
+                            <button type="button" onclick="deleteCloudOrder('${id}', event)" title="Delete Order" class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>`;
+                }).join("");
             } catch (e) {}
+        }
+
+        function setAdminStagePill(stage) {
+            const val = parseInt(stage, 10) || 1;
+            const hidden = document.getElementById("admin-order-stage");
+            if (hidden) hidden.value = val;
+            document.querySelectorAll(".stage-pill-btn").forEach(btn => {
+                const s = parseInt(btn.getAttribute("data-stage"), 10);
+                if (s === val) {
+                    btn.className = "stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-[#0F0D2E] text-white transition-all shadow-[2px_2px_0px_#4F46E5]";
+                    btn.querySelector("div:first-child").className = "text-[9px] font-mono-tech font-black text-emerald-300";
+                } else {
+                    btn.className = "stage-pill-btn text-left px-2.5 py-2 rounded-xl border-2 border-[#0F0D2E] bg-white text-[#0F0D2E] hover:bg-indigo-50 transition-all";
+                    btn.querySelector("div:first-child").className = "text-[9px] font-mono-tech font-black text-indigo-600";
+                }
+            });
+            if (typeof updateClientTrackLink === "function") updateClientTrackLink();
+        }
+
+        async function deleteCloudOrder(id, event) {
+            if (event) event.stopPropagation();
+            const token = await getFirebaseAdminToken();
+            if (!token) return;
+            await fetch(`${AEX_FIREBASE_DB}/orders/${id}.json?auth=${token}`, { method: "DELETE" });
+            loadAllAdminOrders();
+        }
+
+        function shareOrderWhatsApp(id, client, stage, event) {
+            if (event) event.stopPropagation();
+            const stageNames = ["", "Brief & Raw Files Received", "Timeline Cuts & Syncing", "VFX, Glow & Color Grading", "Final Render Ready for Delivery!"];
+            const url = `${window.location.origin}${window.location.pathname}?track=${encodeURIComponent(id)}`;
+            const msg = `Hey ${client}! Your AEX Labs project (${id}) is now at *Stage ${stage}/4: ${stageNames[stage] || "In Progress"}*.
+
+Track live status anytime here:
+${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
         function prefillAdminOrder(id, client, stage) {
             document.getElementById("admin-order-id").value = id;
             document.getElementById("admin-client-name").value = client;
-            document.getElementById("admin-order-stage").value = stage;
-            updateClientTrackLink();
+            setAdminStagePill(stage);
         }
 
         function updateClientTrackLink() {
